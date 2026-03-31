@@ -1,23 +1,36 @@
 import './countdown-timer';
+import { initDB, getSettings } from '../data/db';
 import type { InjuryStep } from '../data/schema';
 
 class TreatChecklist extends HTMLElement {
     private steps: InjuryStep[] = [];
     private currentStep = 0;
     private stepDuration = 5;
+    private preferredVoice: SpeechSynthesisVoice | null = null;
 
-    connectedCallback(): void {
+    async connectedCallback(): Promise<void> {
         const stepsAttr = this.getAttribute('steps');
         const durationAttr = this.getAttribute('step-duration');
 
         if (stepsAttr) this.steps = JSON.parse(stepsAttr);
         if (durationAttr) this.stepDuration = Number(durationAttr);
 
+        await this.loadVoice();
         this.renderStep();
     }
 
     disconnectedCallback(): void {
         speechSynthesis.cancel();
+    }
+
+    private async loadVoice(): Promise<void> {
+        if (!('speechSynthesis' in window)) return;
+        await initDB();
+        const settings = await getSettings();
+        if (!settings.voice) return;
+
+        const voices = speechSynthesis.getVoices();
+        this.preferredVoice = voices.find((v) => v.name === settings.voice) ?? null;
     }
 
     private speak(text: string): void {
@@ -26,6 +39,7 @@ class TreatChecklist extends HTMLElement {
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'fr-FR';
         utterance.rate = 0.9;
+        if (this.preferredVoice) utterance.voice = this.preferredVoice;
         speechSynthesis.speak(utterance);
     }
 

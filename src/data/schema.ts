@@ -58,6 +58,7 @@ export interface Game {
 export interface AppSettings {
     death: boolean;
     healTime: number;
+    voice?: string;
 }
 
 export type CustomStore = 'customInjuries' | 'customLocalisations' | 'customPerks';

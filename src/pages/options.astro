@@ -3,9 +3,16 @@ import AppLayout from '../layouts/AppLayout.astro';
 ---
 <AppLayout title="Options" backHref="/">
   <h1 class="c-view-title">Options</h1>
+
+  <section class="c-editor-section">
+    <h2>Synthèse vocale</h2>
+    <voice-selector></voice-selector>
+  </section>
+
   <injury-editor></injury-editor>
 </AppLayout>
 
 <script>
+  import '../elements/voice-selector';
   import '../elements/injury-editor';
 </script>
