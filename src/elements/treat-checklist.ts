@@ -16,8 +16,22 @@ class TreatChecklist extends HTMLElement {
         this.renderStep();
     }
 
+    disconnectedCallback(): void {
+        speechSynthesis.cancel();
+    }
+
+    private speak(text: string): void {
+        if (!('speechSynthesis' in window)) return;
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'fr-FR';
+        utterance.rate = 0.9;
+        speechSynthesis.speak(utterance);
+    }
+
     private renderStep(): void {
         if (this.currentStep >= this.steps.length) {
+            this.speak('Traitement terminé');
             this.dispatchEvent(new CustomEvent('treat-complete', { bubbles: true }));
             return;
         }
@@ -50,6 +64,8 @@ class TreatChecklist extends HTMLElement {
         </div>
       </div>
     `;
+
+        this.speak(`Étape ${this.currentStep + 1}. ${step.title}`);
 
         const nextBtn = this.querySelector('#next-step') as HTMLButtonElement;
         this.querySelector('countdown-timer')?.addEventListener('timer-end', () => {
