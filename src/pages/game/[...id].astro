@@ -13,18 +13,18 @@ export function getStaticPaths() {
         <img src="/src/assets/images/logo.svg" alt="Medic App" width="36" height="36" />
       </a>
       <nav class="c-game-nav" aria-label="Navigation partie">
-        <a href="#dashboard" class="c-game-nav-link">
+        <button type="button" class="c-game-nav-link" data-route="dashboard">
           <Icon name="shield-plus" size={20} />
           <span>Soins</span>
-        </a>
-        <a href="#stats" class="c-game-nav-link">
+        </button>
+        <button type="button" class="c-game-nav-link" data-route="stats">
           <Icon name="chart-pie" size={20} />
           <span>Stats</span>
-        </a>
-        <a href="#options" class="c-game-nav-link">
+        </button>
+        <button type="button" class="c-game-nav-link" data-route="options">
           <Icon name="settings" size={20} />
           <span>Options</span>
-        </a>
+        </button>
       </nav>
     </div>
   </header>
@@ -40,6 +40,12 @@ export function getStaticPaths() {
 
 <script>
   import '../../elements/game-router';
+
+  document.querySelectorAll('[data-route]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.location.hash = (btn as HTMLElement).dataset.route!;
+    });
+  });
 </script>
 
 <style lang="scss">
