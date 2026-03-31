@@ -65,7 +65,7 @@ class TreatChecklist extends HTMLElement {
       </div>
     `;
 
-        this.speak(`Étape ${this.currentStep + 1}. ${step.title}`);
+        this.speak(step.title);
 
         const nextBtn = this.querySelector('#next-step') as HTMLButtonElement;
         this.querySelector('countdown-timer')?.addEventListener('timer-end', () => {
