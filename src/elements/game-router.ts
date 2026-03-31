@@ -370,12 +370,14 @@ class GameRouter extends HTMLElement {
         const treatTime = Math.floor((healTime * 2) / 3);
         const stepDuration = Math.max(2, Math.floor(treatTime / injury.steps.length));
 
+        const stepsJson = JSON.stringify(injury.steps).replaceAll("'", '&#39;');
+
         this.innerHTML = `
       <h2 class="c-view-title">
         <img src="/src/assets/icons/${injury.id}.svg" alt="" width="28" height="28" />
         ${injury.name}
       </h2>
-      <treat-checklist steps='${JSON.stringify(injury.steps)}' step-duration="${stepDuration}"></treat-checklist>
+      <treat-checklist steps='${stepsJson}' step-duration="${stepDuration}"></treat-checklist>
     `;
 
         this.querySelector('treat-checklist')?.addEventListener('treat-complete', async () => {
