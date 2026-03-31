@@ -1,1 +1,23 @@
-// Design tokens — populated in Task 4
+:root {
+    // Colors
+    --color-primary: #ffffff;
+    --color-secondary: #2dedf5;
+    --color-bg: #111111;
+    --color-surface: #1a1a2e;
+    --color-danger: #ff4444;
+    --color-success: #44ff88;
+    --color-text: var(--color-primary);
+    --color-muted: #888888;
+
+    // Fonts
+    --font-primary: 'Fira Code', monospace;
+
+    // Z-index
+    --z-below: -1;
+    --z-default: auto;
+    --z-above: 1;
+    --z-sticky: 50;
+    --z-fixed: 100;
+    --z-overlay: 5000;
+    --z-modal: 6000;
+}
