@@ -1,0 +1,296 @@
+.c-view-title {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-block-end: 2.4rem;
+}
+
+.c-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+    padding: 4.8rem 2.4rem;
+    text-align: center;
+    color: var(--color-muted);
+}
+
+.c-badge {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    font-size: 1.1rem;
+    border: 1px solid var(--color-muted);
+    border-radius: 0.4rem;
+    color: var(--color-muted);
+}
+
+.c-badge--danger {
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+.c-muted {
+    color: var(--color-muted);
+    font-size: 1.4rem;
+}
+
+.c-patient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.c-patient-card {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 1.6rem;
+    background: var(--color-surface);
+    border-radius: 0.6rem;
+}
+
+.c-patient-id {
+    font-weight: 600;
+    margin-inline-end: 0.8rem;
+}
+
+.c-patient-status {
+    font-size: 1.2rem;
+    color: var(--color-muted);
+}
+
+.c-game-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.c-game-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.6rem;
+    padding: 1.6rem 2rem;
+    background: var(--color-surface);
+    border-radius: 0.8rem;
+    border: 1px solid transparent;
+}
+
+.c-game-card-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.c-game-card-meta {
+    font-size: 1.2rem;
+    color: var(--color-muted);
+}
+
+.c-game-card-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-shrink: 0;
+}
+
+.c-stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.c-stats-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 1.6rem;
+    background: var(--color-surface);
+    border-radius: 0.6rem;
+    font-size: 1.4rem;
+}
+
+.c-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+    padding-block-start: 4.8rem;
+    text-align: center;
+}
+
+.c-result-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+.c-result-injury {
+    font-size: 1.6rem;
+    color: var(--color-secondary);
+}
+
+.c-result-message {
+    color: var(--color-muted);
+    font-size: 1.4rem;
+}
+
+.c-result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+    max-width: 28rem;
+    margin-block-start: 2.4rem;
+}
+
+.c-timer {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    width: 100%;
+}
+
+.c-timer-bar {
+    flex: 1;
+    height: 0.6rem;
+    background: var(--color-surface);
+    border-radius: 0.3rem;
+    overflow: hidden;
+}
+
+.c-timer-progress {
+    height: 100%;
+    width: 0;
+    background: var(--color-secondary);
+    transition: width 100ms linear;
+}
+
+.c-timer-percent {
+    font-size: 1.2rem;
+    font-weight: 600;
+    min-width: 3.6rem;
+    text-align: right;
+}
+
+.c-treat {
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+}
+
+.c-treat-steps {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+}
+
+.c-treat-step-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid var(--color-surface);
+    border-radius: 50%;
+    opacity: 0.4;
+    transition:
+        opacity 150ms ease,
+        border-color 150ms ease;
+}
+
+.c-treat-step-dot--active {
+    opacity: 1;
+    border-color: var(--color-secondary);
+}
+
+.c-treat-step-dot--done {
+    opacity: 0.7;
+    border-color: var(--color-success);
+}
+
+.c-treat-current {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.c-treat-title {
+    font-size: 1.4rem;
+    color: var(--color-muted);
+}
+
+.c-treat-instruction {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.c-treat-next {
+    margin-block-start: 1.6rem;
+}
+
+.c-diagnostic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+    padding-block-start: 4.8rem;
+}
+
+.c-diagnostic-bar {
+    width: 100%;
+    height: 0.6rem;
+    background: var(--color-surface);
+    border-radius: 0.3rem;
+    overflow: hidden;
+}
+
+.c-diagnostic-progress {
+    height: 100%;
+    width: 0;
+    background: var(--color-secondary);
+    transition: width 100ms linear;
+}
+
+.c-diagnostic-msg {
+    color: var(--color-muted);
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.c-diagnostic-percent {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+.c-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2rem;
+}
+
+.c-editor-section h2 {
+    font-size: 1.6rem;
+    margin-block-end: 1.2rem;
+}
+
+.c-editor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.c-editor-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.6rem;
+    background: var(--color-surface);
+    border-radius: 0.6rem;
+    font-size: 1.3rem;
+}
+
+.c-editor-item-info {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}

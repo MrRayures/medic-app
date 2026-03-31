@@ -1,0 +1,83 @@
+.c-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1.2rem 2.4rem;
+    border: 1px solid var(--color-surface);
+    border-radius: 0.6rem;
+    font-family: var(--font-primary);
+    font-size: 1.4rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background 150ms ease,
+        border-color 150ms ease,
+        opacity 150ms ease;
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+}
+
+.c-btn--primary {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: var(--color-bg);
+
+    &:hover:not(:disabled) {
+        opacity: 0.85;
+    }
+}
+
+.c-btn--secondary {
+    background: var(--color-surface);
+    border-color: var(--color-muted);
+    color: var(--color-text);
+
+    &:hover:not(:disabled) {
+        border-color: var(--color-secondary);
+    }
+}
+
+.c-btn--danger {
+    background: transparent;
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+
+    &:hover:not(:disabled) {
+        background: var(--color-danger);
+        color: var(--color-bg);
+    }
+}
+
+.c-btn--ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--color-muted);
+
+    &:hover:not(:disabled) {
+        color: var(--color-text);
+    }
+}
+
+.c-btn--sm {
+    padding: 0.6rem 1.2rem;
+    font-size: 1.2rem;
+}
+
+.c-btn--tile {
+    display: flex;
+    width: 100%;
+    padding: 2rem 2.4rem;
+    font-size: 1.6rem;
+}
+
+.c-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-block-start: 2.4rem;
+}
