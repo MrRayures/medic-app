@@ -5,7 +5,6 @@
 
 const version = 'v0.1';
 
-
 const registerServiceWorker = async () => {
   if ("serviceWorker" in navigator) {
     try {

@@ -1,6 +1,7 @@
 {
     "name": "Medic",
     "short_name": "Medic",
+    "description": "Application pour jouer medic lors d'un partie d'airsoft.",
     "icons": [
         {
             "src": "/web-app-manifest-192x192.png",
@@ -13,6 +14,12 @@
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "maskable"
+        },
+        {
+            "src": "/web-app-manifest-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
         }
     ],
     "theme_color": "#111111",
