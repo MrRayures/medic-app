@@ -73,17 +73,18 @@ class GameRouter extends HTMLElement {
         this.game = await getGame(this.gameId);
     }
 
-    private render(route: Route): void {
+    private async render(route: Route): Promise<void> {
+        await this.refreshGame();
         if (!this.game) return;
         switch (route) {
             case 'dashboard':
                 this.renderDashboard();
                 break;
             case 'stats':
-                this.renderStats();
+                await this.renderStats();
                 break;
             case 'options':
-                this.renderOptions();
+                await this.renderOptions();
                 break;
             case 'injury/localisation':
                 this.renderLocalisation();
@@ -92,10 +93,10 @@ class GameRouter extends HTMLElement {
                 this.renderCheck();
                 break;
             case 'injury/treat':
-                this.renderTreat();
+                await this.renderTreat();
                 break;
             case 'injury/result':
-                this.renderResult();
+                await this.renderResult();
                 break;
             default:
                 this.renderDashboard();
@@ -103,8 +104,7 @@ class GameRouter extends HTMLElement {
     }
 
     // === DASHBOARD ===
-    private async renderDashboard(): Promise<void> {
-        await this.refreshGame();
+    private renderDashboard(): void {
         if (!this.game) return;
         const treatedPlayers = this.game.players.filter((p) => p.treated);
         const total = treatedPlayers.length;
@@ -158,8 +158,6 @@ class GameRouter extends HTMLElement {
 
     // === STATS ===
     private async renderStats(): Promise<void> {
-        if (!this.game) return;
-        await this.refreshGame();
         if (!this.game) return;
 
         const players = this.game.players.filter((p) => p.treated);
