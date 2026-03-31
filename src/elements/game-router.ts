@@ -149,7 +149,8 @@ class GameRouter extends HTMLElement {
       </div>
     `;
 
-        this.querySelector('player-form')?.addEventListener('patient-added', () => {
+        this.querySelector('player-form')?.addEventListener('patient-added', async () => {
+            await this.refreshGame();
             this.navigate('injury/localisation');
         });
     }
