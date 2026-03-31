@@ -1,20 +1,20 @@
-# :doughnut: Frontend Starter
-Testé avec la version **16.13.2** de nodeJS.
+# Medic App
 
-## Installation et lancement
+Assistant médic PWA pour l'airsoft.
 
-```bash
-git clone https://github.com/MrRayures/frontend-starter.git mon_projet
-npm install
-npm i -g @frctl/fractal
-npm run dev
-```
+## Stack
 
-### Liste des taches disponibles :
+- Astro 5 (SSG)
+- TypeScript strict
+- Tailwind CSS + SCSS
+- Web Components
+- IndexedDB (via idb)
+- PWA (Workbox)
 
-```bash
-npm run dev # Tache de travail : lance Fractal & le watch
-npm run build # Build du projet : export du projet statique
-npm run g:component nom_du_composant # création du composant "nom_du_composant" dans la partie "Composants"
-npm run g:design nom_du_composant # création du composant "nom_du_composant" dans la partie "Fondamentaux"
-```
+## Scripts
+
+- `npm run dev` — Serveur de dev (localhost:4321)
+- `npm run build` — Build statique
+- `npm run preview` — Preview du build
+- `npm run test` — Tests unitaires
+- `npm run format` — Formatage Prettier

@@ -3,6 +3,10 @@
 /dist
 /.publish
 # /dist
+
+# Astro
+.astro/
+node_modules/
 # Created by https://www.gitignore.io
 
 ### OSX ###
