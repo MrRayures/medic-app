@@ -1,296 +1,192 @@
+// View title
 .c-view-title {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    font-size: 2rem;
-    font-weight: 700;
-    margin-block-end: 2.4rem;
+    @apply flex items-center gap-12 text-xl font-bold mb-24;
 }
 
+// Empty state
 .c-empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.6rem;
-    padding: 4.8rem 2.4rem;
-    text-align: center;
-    color: var(--color-muted);
+    @apply flex flex-col items-center gap-16 py-48 px-24 text-center text-[var(--color-muted)];
 }
 
+// Badges
 .c-badge {
-    display: inline-block;
-    padding: 0.2rem 0.8rem;
-    font-size: 1.1rem;
-    border: 1px solid var(--color-muted);
-    border-radius: 0.4rem;
-    color: var(--color-muted);
+    @apply inline-block py-[0.2rem] px-8 text-[1.1rem] border border-[var(--color-muted)] rounded-[0.4rem] text-[var(--color-muted)];
 }
 
 .c-badge--danger {
-    border-color: var(--color-danger);
-    color: var(--color-danger);
+    @apply border-danger text-danger;
 }
 
+// Muted text
 .c-muted {
-    color: var(--color-muted);
-    font-size: 1.4rem;
+    @apply text-sm text-[var(--color-muted)];
 }
 
+// Patient list
 .c-patient-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
+    @apply flex flex-col gap-8;
 }
 
 .c-patient-card {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    padding: 1.2rem 1.6rem;
-    background: var(--color-surface);
-    border-radius: 0.6rem;
+    @apply flex items-center gap-12 py-12 px-16 bg-surface rounded-[0.6rem];
 }
 
 .c-patient-id {
-    font-weight: 600;
-    margin-inline-end: 0.8rem;
+    @apply font-semibold mr-8;
 }
 
 .c-patient-status {
-    font-size: 1.2rem;
-    color: var(--color-muted);
+    @apply text-xs text-[var(--color-muted)];
 }
 
+// Game list
 .c-game-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
+    @apply flex flex-col gap-12;
 }
 
 .c-game-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.6rem;
-    padding: 1.6rem 2rem;
-    background: var(--color-surface);
-    border-radius: 0.8rem;
-    border: 1px solid transparent;
+    @apply flex justify-between items-center gap-16 py-16 px-[2rem] bg-surface rounded-[0.8rem] border border-transparent;
 }
 
 .c-game-card-title {
-    font-size: 1.6rem;
-    font-weight: 600;
+    @apply text-base font-semibold;
 }
 
 .c-game-card-meta {
-    font-size: 1.2rem;
-    color: var(--color-muted);
+    @apply text-xs text-[var(--color-muted)];
 }
 
 .c-game-card-actions {
-    display: flex;
-    gap: 0.8rem;
-    flex-shrink: 0;
+    @apply flex gap-8 shrink-0;
 }
 
+// Stats
 .c-stats-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
+    @apply flex flex-col gap-12;
 }
 
 .c-stats-item {
-    display: flex;
-    justify-content: space-between;
-    padding: 1rem 1.6rem;
-    background: var(--color-surface);
-    border-radius: 0.6rem;
-    font-size: 1.4rem;
+    @apply flex justify-between py-[1rem] px-16 bg-surface rounded-[0.6rem] text-sm;
 }
 
+// Result
 .c-result {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.6rem;
-    padding-block-start: 4.8rem;
-    text-align: center;
+    @apply flex flex-col items-center gap-16 pt-48 text-center;
 }
 
 .c-result-title {
-    font-size: 2.4rem;
-    font-weight: 700;
+    @apply text-xl font-bold;
 }
 
 .c-result-injury {
-    font-size: 1.6rem;
-    color: var(--color-secondary);
+    @apply text-base text-secondary;
 }
 
 .c-result-message {
-    color: var(--color-muted);
-    font-size: 1.4rem;
+    @apply text-sm text-[var(--color-muted)];
 }
 
 .c-result-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-    width: 100%;
-    max-width: 28rem;
-    margin-block-start: 2.4rem;
+    @apply flex flex-col gap-12 w-full max-w-[28rem] mt-24;
 }
 
+// Timer
 .c-timer {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    width: 100%;
+    @apply flex items-center gap-12 w-full;
 }
 
 .c-timer-bar {
-    flex: 1;
-    height: 0.6rem;
-    background: var(--color-surface);
-    border-radius: 0.3rem;
-    overflow: hidden;
+    @apply flex-1 h-[0.6rem] bg-surface rounded-[0.3rem] overflow-hidden;
 }
 
 .c-timer-progress {
-    height: 100%;
-    width: 0;
-    background: var(--color-secondary);
+    @apply h-full w-0 bg-secondary;
     transition: width 100ms linear;
 }
 
 .c-timer-percent {
-    font-size: 1.2rem;
-    font-weight: 600;
-    min-width: 3.6rem;
-    text-align: right;
+    @apply text-xs font-semibold min-w-[3.6rem] text-right;
 }
 
+// Treat checklist
 .c-treat {
-    display: flex;
-    flex-direction: column;
-    gap: 2.4rem;
+    @apply flex flex-col gap-24;
 }
 
 .c-treat-steps {
-    display: flex;
-    justify-content: center;
-    gap: 1.2rem;
+    @apply flex justify-center gap-12;
 }
 
 .c-treat-step-dot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 4rem;
-    height: 4rem;
-    border: 2px solid var(--color-surface);
-    border-radius: 50%;
-    opacity: 0.4;
+    @apply flex items-center justify-center w-[4rem] h-[4rem] border-2 border-surface rounded-full opacity-40;
     transition:
         opacity 150ms ease,
         border-color 150ms ease;
 }
 
 .c-treat-step-dot--active {
-    opacity: 1;
-    border-color: var(--color-secondary);
+    @apply opacity-100 border-secondary;
 }
 
 .c-treat-step-dot--done {
-    opacity: 0.7;
-    border-color: var(--color-success);
+    @apply opacity-70 border-success;
 }
 
 .c-treat-current {
-    display: flex;
-    flex-direction: column;
-    gap: 1.6rem;
+    @apply flex flex-col gap-16;
 }
 
 .c-treat-title {
-    font-size: 1.4rem;
-    color: var(--color-muted);
+    @apply text-sm text-[var(--color-muted)];
 }
 
 .c-treat-instruction {
-    font-size: 1.8rem;
-    font-weight: 600;
+    @apply text-lg font-semibold;
 }
 
 .c-treat-next {
-    margin-block-start: 1.6rem;
+    @apply mt-16;
 }
 
+// Diagnostic
 .c-diagnostic {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.6rem;
-    padding-block-start: 4.8rem;
+    @apply flex flex-col items-center gap-16 pt-48;
 }
 
 .c-diagnostic-bar {
-    width: 100%;
-    height: 0.6rem;
-    background: var(--color-surface);
-    border-radius: 0.3rem;
-    overflow: hidden;
+    @apply w-full h-[0.6rem] bg-surface rounded-[0.3rem] overflow-hidden;
 }
 
 .c-diagnostic-progress {
-    height: 100%;
-    width: 0;
-    background: var(--color-secondary);
+    @apply h-full w-0 bg-secondary;
     transition: width 100ms linear;
 }
 
 .c-diagnostic-msg {
-    color: var(--color-muted);
-    font-size: 1.3rem;
-    text-align: center;
+    @apply text-[1.3rem] text-[var(--color-muted)] text-center;
 }
 
 .c-diagnostic-percent {
-    font-size: 2.4rem;
-    font-weight: 700;
-    color: var(--color-secondary);
+    @apply text-xl font-bold text-secondary;
 }
 
+// Editor
 .c-editor {
-    display: flex;
-    flex-direction: column;
-    gap: 3.2rem;
+    @apply flex flex-col gap-32;
 }
 
 .c-editor-section h2 {
-    font-size: 1.6rem;
-    margin-block-end: 1.2rem;
+    @apply text-base mb-12;
 }
 
 .c-editor-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
+    @apply flex flex-col gap-[0.6rem];
 }
 
 .c-editor-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 1.6rem;
-    background: var(--color-surface);
-    border-radius: 0.6rem;
-    font-size: 1.3rem;
+    @apply flex items-center justify-between py-[1rem] px-16 bg-surface rounded-[0.6rem] text-[1.3rem];
 }
 
 .c-editor-item-info {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
+    @apply flex items-center gap-8;
 }

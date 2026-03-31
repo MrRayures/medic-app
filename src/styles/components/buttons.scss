@@ -1,83 +1,55 @@
 .c-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.8rem;
-    padding: 1.2rem 2.4rem;
-    border: 1px solid var(--color-surface);
-    border-radius: 0.6rem;
-    font-family: var(--font-primary);
-    font-size: 1.4rem;
-    font-weight: 500;
-    text-decoration: none;
-    cursor: pointer;
+    @apply inline-flex items-center justify-center gap-8 py-12 px-24 border border-surface rounded-[0.6rem] font-primary text-sm font-medium no-underline cursor-pointer;
     transition:
         background 150ms ease,
         border-color 150ms ease,
         opacity 150ms ease;
 
     &:disabled {
-        opacity: 0.4;
-        cursor: not-allowed;
+        @apply opacity-40 cursor-not-allowed;
     }
 }
 
 .c-btn--primary {
-    background: var(--color-secondary);
-    border-color: var(--color-secondary);
-    color: var(--color-bg);
+    @apply bg-secondary border-secondary text-bg;
 
     &:hover:not(:disabled) {
-        opacity: 0.85;
+        @apply opacity-[0.85];
     }
 }
 
 .c-btn--secondary {
-    background: var(--color-surface);
-    border-color: var(--color-muted);
-    color: var(--color-text);
+    @apply bg-surface border-[var(--color-muted)] text-primary;
 
     &:hover:not(:disabled) {
-        border-color: var(--color-secondary);
+        @apply border-secondary;
     }
 }
 
 .c-btn--danger {
-    background: transparent;
-    border-color: var(--color-danger);
-    color: var(--color-danger);
+    @apply bg-transparent border-danger text-danger;
 
     &:hover:not(:disabled) {
-        background: var(--color-danger);
-        color: var(--color-bg);
+        @apply bg-danger text-bg;
     }
 }
 
 .c-btn--ghost {
-    background: transparent;
-    border-color: transparent;
-    color: var(--color-muted);
+    @apply bg-transparent border-transparent text-[var(--color-muted)];
 
     &:hover:not(:disabled) {
-        color: var(--color-text);
+        @apply text-primary;
     }
 }
 
 .c-btn--sm {
-    padding: 0.6rem 1.2rem;
-    font-size: 1.2rem;
+    @apply py-[0.6rem] px-12 text-xs;
 }
 
 .c-btn--tile {
-    display: flex;
-    width: 100%;
-    padding: 2rem 2.4rem;
-    font-size: 1.6rem;
+    @apply flex w-full py-[2rem] px-24 text-base;
 }
 
 .c-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.2rem;
-    margin-block-start: 2.4rem;
+    @apply flex flex-wrap gap-12 mt-24;
 }
