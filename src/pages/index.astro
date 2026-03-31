@@ -1,7 +1,97 @@
 ---
 import AppLayout from '../layouts/AppLayout.astro';
+import Icon from '../components/ui/Icon.astro';
 ---
 <AppLayout title="Accueil">
-  <h1>Medic App</h1>
-  <p>Setup OK — layouts working</p>
+  <div class="c-home">
+    <h1 class="c-home-title">
+      <img src="/src/assets/images/logo.svg" alt="" width="64" height="64" />
+      Medic App
+    </h1>
+    <p class="c-home-subtitle">Assistant médic pour l'airsoft</p>
+
+    <nav class="c-home-menu" aria-label="Menu principal">
+      <ul class="c-home-menu-list">
+        <li>
+          <a href="/game/new" class="c-tile c-tile--primary">
+            <Icon name="file-plus" size={32} />
+            <span>Nouvelle partie</span>
+          </a>
+        </li>
+        <li>
+          <a href="/game/load" class="c-tile">
+            <Icon name="upload" size={32} />
+            <span>Charger une partie</span>
+          </a>
+        </li>
+        <li>
+          <a href="/options" class="c-tile">
+            <Icon name="settings" size={32} />
+            <span>Options</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
 </AppLayout>
+
+<style lang="scss">
+  .c-home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.4rem;
+    padding-block-start: 4.8rem;
+    text-align: center;
+  }
+
+  .c-home-title {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    font-size: clamp(2.4rem, 4vw, 3.2rem);
+  }
+
+  .c-home-subtitle {
+    color: var(--color-muted);
+    font-size: 1.4rem;
+  }
+
+  .c-home-menu {
+    width: 100%;
+    max-width: 36rem;
+    margin-block-start: 2.4rem;
+  }
+
+  .c-home-menu-list {
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  .c-tile {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding: 2rem 2.4rem;
+    border: 1px solid var(--color-surface);
+    border-radius: 0.8rem;
+    text-decoration: none;
+    font-size: 1.6rem;
+    font-weight: 500;
+    transition: background 150ms ease, border-color 150ms ease;
+
+    &:hover {
+      background: var(--color-surface);
+      border-color: var(--color-secondary);
+    }
+  }
+
+  .c-tile--primary {
+    background: var(--color-surface);
+    border-color: var(--color-secondary);
+
+    &:hover {
+      background: color-mix(in srgb, var(--color-secondary) 15%, transparent);
+    }
+  }
+</style>
