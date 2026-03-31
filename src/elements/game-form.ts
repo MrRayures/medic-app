@@ -1,4 +1,4 @@
-import { initDB, saveGame, getSettings } from '@data/db';
+import { initDB, saveGame, getSettings, setCurrentGameId } from '@data/db';
 import type { Game } from '@data/schema';
 
 class GameForm extends HTMLElement {
@@ -66,7 +66,8 @@ class GameForm extends HTMLElement {
         };
 
         await saveGame(game);
-        window.location.href = `/game/${game.id}`;
+        await setCurrentGameId(game.id);
+        window.location.href = '/game/';
     }
 }
 

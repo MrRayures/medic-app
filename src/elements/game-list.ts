@@ -1,4 +1,4 @@
-import { initDB, getAllGames, deleteGame } from '@data/db';
+import { initDB, getAllGames, deleteGame, setCurrentGameId } from '@data/db';
 import type { Game } from '@data/schema';
 
 class GameList extends HTMLElement {
@@ -41,11 +41,16 @@ class GameList extends HTMLElement {
           <p class="c-game-card-meta">Patients : ${game.players.length} · Mort : ${game.settings.death ? 'Oui' : 'Non'}</p>
         </div>
         <div class="c-game-card-actions">
-          <a href="/game/${game.id}" class="c-btn c-btn--primary c-btn--sm">Charger</a>
+          <button type="button" class="c-btn c-btn--primary c-btn--sm" data-load="${game.id}">Charger</button>
           <button type="button" class="c-btn c-btn--danger c-btn--sm" data-delete="${game.id}">Supprimer</button>
         </div>
       </div>
     `;
+
+        li.querySelector('[data-load]')?.addEventListener('click', async () => {
+            await setCurrentGameId(game.id);
+            window.location.href = '/game/';
+        });
 
         li.querySelector('[data-delete]')?.addEventListener('click', async () => {
             await deleteGame(game.id);

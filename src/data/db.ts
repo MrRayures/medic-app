@@ -41,6 +41,22 @@ async function getDB(): Promise<IDBPDatabase> {
     return dbInstance;
 }
 
+// --- Current Game ---
+
+export async function getCurrentGameId(): Promise<string | null> {
+    const db = await getDB();
+    return (await db.get('settings', 'currentGame')) ?? null;
+}
+
+export async function setCurrentGameId(id: string | null): Promise<void> {
+    const db = await getDB();
+    if (id === null) {
+        await db.delete('settings', 'currentGame');
+    } else {
+        await db.put('settings', id, 'currentGame');
+    }
+}
+
 export async function getSettings(): Promise<AppSettings> {
     const db = await getDB();
     const settings = await db.get('settings', 'app');

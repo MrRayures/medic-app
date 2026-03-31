@@ -1,6 +1,7 @@
 import {
     initDB,
     getGame,
+    getCurrentGameId,
     addPlayer,
     updatePlayer,
     saveGame,
@@ -28,8 +29,7 @@ class GameRouter extends HTMLElement {
 
     async connectedCallback(): Promise<void> {
         await initDB();
-        const pathParts = window.location.pathname.split('/').filter(Boolean);
-        this.gameId = pathParts[1] ?? '';
+        this.gameId = (await getCurrentGameId()) ?? '';
 
         this.game = await getGame(this.gameId);
 
