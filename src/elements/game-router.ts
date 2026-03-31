@@ -227,7 +227,7 @@ class GameRouter extends HTMLElement {
         </div>
         <div class="c-actions">
           <button type="submit" class="c-btn c-btn--primary">Sauvegarder</button>
-          <a href="#dashboard" class="c-btn c-btn--secondary">Annuler</a>
+          <button type="button" class="c-btn c-btn--secondary" id="cancel-options">Annuler</button>
         </div>
       </form>
     `;
@@ -245,6 +245,10 @@ class GameRouter extends HTMLElement {
                 this.querySelector('#opt_death') as HTMLInputElement
             ).checked;
             await saveGame(this.game);
+            this.navigate('dashboard');
+        });
+
+        this.querySelector('#cancel-options')?.addEventListener('click', () => {
             this.navigate('dashboard');
         });
     }
@@ -414,7 +418,7 @@ class GameRouter extends HTMLElement {
         <p class="c-result-message">${message}</p>
         <div class="c-result-actions">
           <button type="button" class="c-btn c-btn--primary" id="new-patient">Soigner un nouveau joueur</button>
-          <a href="#dashboard" class="c-btn c-btn--secondary">Retour au tableau de bord</a>
+          <button type="button" class="c-btn c-btn--secondary" id="back-dashboard">Retour au tableau de bord</button>
         </div>
       </div>
     `;
@@ -435,6 +439,10 @@ class GameRouter extends HTMLElement {
             });
             await this.refreshGame();
             this.navigate('injury/localisation');
+        });
+
+        this.querySelector('#back-dashboard')?.addEventListener('click', () => {
+            this.navigate('dashboard');
         });
     }
 }
