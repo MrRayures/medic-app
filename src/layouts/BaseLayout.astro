@@ -31,14 +31,14 @@ const { title, description = "Assistant medic pour l'airsoft" } = Astro.props;
     <Loader />
     <slot />
 
-    <script>
-      const loader = document.getElementById('loader');
-
+    <script is:inline>
       document.addEventListener('astro:before-preparation', () => {
+        const loader = document.getElementById('loader');
         if (loader) loader.hidden = false;
       });
 
       document.addEventListener('astro:page-load', () => {
+        const loader = document.getElementById('loader');
         if (loader) loader.hidden = true;
       });
     </script>
