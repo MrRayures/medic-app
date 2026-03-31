@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/ui/Icon.astro';
+
+export function getStaticPaths() {
+  return [{ params: { id: undefined } }];
+}
+---
+<BaseLayout title="Partie en cours">
+  <header class="c-game-header">
+    <div class="c-game-header-content">
+      <a href="/" class="c-game-header-logo">
+        <img src="/src/assets/images/logo.svg" alt="Medic App" width="36" height="36" />
+      </a>
+      <nav class="c-game-nav" aria-label="Navigation partie">
+        <a href="#dashboard" class="c-game-nav-link">
+          <Icon name="shield-plus" size={20} />
+          <span>Soins</span>
+        </a>
+        <a href="#stats" class="c-game-nav-link">
+          <Icon name="chart-pie" size={20} />
+          <span>Stats</span>
+        </a>
+        <a href="#options" class="c-game-nav-link">
+          <Icon name="settings" size={20} />
+          <span>Options</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="c-game-main">
+    <game-router></game-router>
+  </main>
+
+  <footer class="c-game-footer">
+    <a href="/" class="c-btn c-btn--ghost c-btn--sm">Quitter la partie</a>
+  </footer>
+</BaseLayout>
+
+<script>
+  import '../../elements/game-router';
+</script>
+
+<style lang="scss">
+  .c-game-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    background: var(--color-bg);
+    border-block-end: 1px solid var(--color-surface);
+  }
+
+  .c-game-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.4rem;
+  }
+
+  .c-game-nav {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .c-game-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.4rem;
+    font-size: 1.2rem;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 150ms ease, background 150ms ease;
+
+    &:hover {
+      opacity: 1;
+      background: var(--color-surface);
+    }
+  }
+
+  .c-game-main {
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: 2.4rem;
+    min-height: calc(100dvh - 12rem);
+  }
+
+  .c-game-footer {
+    display: flex;
+    justify-content: center;
+    padding: 1.6rem;
+    border-block-start: 1px solid var(--color-surface);
+  }
+</style>
