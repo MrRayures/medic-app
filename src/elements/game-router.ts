@@ -103,7 +103,8 @@ class GameRouter extends HTMLElement {
     }
 
     // === DASHBOARD ===
-    private renderDashboard(): void {
+    private async renderDashboard(): Promise<void> {
+        await this.refreshGame();
         if (!this.game) return;
         const treatedPlayers = this.game.players.filter((p) => p.treated);
         const total = treatedPlayers.length;
