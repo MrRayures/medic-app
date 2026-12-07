@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { pwaInfo } from 'virtual:pwa-info';
 import '../styles/global.css';
 import Loader from '../components/ui/Loader.astro';
 
@@ -25,6 +26,7 @@ const { title, description = "Assistant medic pour l'airsoft" } = Astro.props;
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Medic" />
 
+    {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
     <ClientRouter />
   </head>
   <body>
@@ -41,6 +43,11 @@ const { title, description = "Assistant medic pour l'airsoft" } = Astro.props;
         const loader = document.getElementById('loader');
         if (loader) loader.hidden = true;
       });
+    </script>
+    <script>
+      import { registerSW } from 'virtual:pwa-register';
+
+      registerSW({ immediate: true });
     </script>
   </body>
 </html>
