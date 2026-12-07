@@ -5,7 +5,8 @@ import AstroPWA from '@vite-pwa/astro';
 export default defineConfig({
     output: 'static',
     integrations: [
-        tailwind(),
+        // Base styles are imported by src/styles/global.css (@tailwind directives)
+        tailwind({ applyBaseStyles: false }),
         AstroPWA({
             registerType: 'autoUpdate',
             manifest: {
@@ -29,13 +30,4 @@ export default defineConfig({
             },
         }),
     ],
-    vite: {
-        css: {
-            preprocessorOptions: {
-                scss: {
-                    additionalData: `@use "src/styles/tokens" as *;`,
-                },
-            },
-        },
-    },
 });

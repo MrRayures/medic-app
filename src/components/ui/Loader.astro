@@ -1,35 +1,11 @@
 ---
 ---
-<div class="c-loader" id="loader" hidden>
-  <div class="c-loader-spinner"></div>
+<div
+  id="loader"
+  class="fixed inset-0 z-overlay flex flex-col items-center justify-center gap-16 bg-bg text-sm text-muted [&[hidden]]:hidden"
+  role="status"
+  hidden
+>
+  <div class="h-32 w-32 animate-spin rounded-full border-2 border-surface border-t-secondary"></div>
   <span>Chargement...</span>
 </div>
-
-<style lang="scss">
-  .c-loader {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-overlay);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.6rem;
-    background: var(--color-bg);
-    color: var(--color-muted);
-    font-size: 1.4rem;
-  }
-
-  .c-loader-spinner {
-    width: 3.2rem;
-    height: 3.2rem;
-    border: 2px solid var(--color-surface);
-    border-top-color: var(--color-secondary);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-</style>

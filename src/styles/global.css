@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+    @font-face {
+        font-display: swap;
+        font-family: 'Fira Code';
+        font-style: normal;
+        font-weight: 400;
+        src: url('/src/assets/fonts/fira-code-v27-latin-regular.woff2') format('woff2');
+    }
+
+    @font-face {
+        font-display: swap;
+        font-family: 'Fira Code';
+        font-style: normal;
+        font-weight: 500;
+        src: url('/src/assets/fonts/fira-code-v27-latin-500.woff2') format('woff2');
+    }
+
+    @font-face {
+        font-display: swap;
+        font-family: 'Fira Code';
+        font-style: normal;
+        font-weight: 600;
+        src: url('/src/assets/fonts/fira-code-v27-latin-600.woff2') format('woff2');
+    }
+
+    @font-face {
+        font-display: swap;
+        font-family: 'Fira Code';
+        font-style: normal;
+        font-weight: 700;
+        src: url('/src/assets/fonts/fira-code-v27-latin-700.woff2') format('woff2');
+    }
+
+    html {
+        font-size: 62.5%;
+        text-size-adjust: none;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply min-h-dvh overflow-x-hidden bg-bg font-primary text-base leading-snug text-primary antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    a {
+        text-decoration-skip-ink: auto;
+    }
+
+    :focus-visible {
+        outline: 2px dotted theme('colors.secondary');
+        outline-offset: theme('spacing.4');
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 200ms;
+        animation-timing-function: ease-in-out;
+    }
+}
+
+/* ==========================================================================
+   Components — only patterns used 3+ times (see .claude/rules/tailwind.md)
+   ========================================================================== */
+
+@layer components {
+    /* Buttons */
+    .c-btn {
+        @apply inline-flex cursor-pointer items-center justify-center gap-8 rounded-md border border-surface px-24 py-12 font-primary text-sm font-medium no-underline transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40;
+    }
+
+    .c-btn--primary {
+        @apply border-secondary bg-secondary text-bg transition-opacity hover:opacity-85;
+    }
+
+    .c-btn--secondary {
+        @apply border-muted bg-surface text-primary hover:border-secondary;
+    }
+
+    .c-btn--danger {
+        @apply border-danger bg-transparent text-danger hover:bg-danger hover:text-bg;
+    }
+
+    .c-btn--ghost {
+        @apply border-transparent bg-transparent text-muted hover:text-primary;
+    }
+
+    .c-btn--sm {
+        @apply px-12 py-6 text-xs;
+    }
+
+    .c-btn--tile {
+        @apply flex w-full px-24 py-20 text-base;
+    }
+
+    .c-actions {
+        @apply mt-24 flex flex-wrap gap-12;
+    }
+
+    /* Forms */
+    .c-field {
+        @apply flex flex-col gap-6;
+    }
+
+    .c-field--checkbox {
+        @apply flex-row flex-wrap items-center gap-12;
+    }
+
+    .c-label {
+        @apply text-sm font-medium;
+    }
+
+    .c-input {
+        @apply rounded-md border border-muted bg-surface px-16 py-10 text-base text-primary focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-secondary;
+    }
+
+    .c-hint {
+        @apply w-full text-xs leading-snug text-muted;
+    }
+
+    /* Typography */
+    .c-view-title {
+        @apply mb-24 flex items-center gap-12 text-xl font-bold;
+    }
+
+    .c-section-title {
+        @apply mb-12 text-base font-bold;
+    }
+
+    /* Feedback */
+    .c-empty {
+        @apply flex flex-col items-center gap-16 px-24 py-48 text-center text-muted;
+    }
+
+    .c-badge {
+        @apply inline-block rounded-sm border border-muted px-8 py-2 text-xs text-muted;
+    }
+
+    .c-badge--danger {
+        @apply border-danger text-danger;
+    }
+}

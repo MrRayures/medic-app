@@ -54,13 +54,14 @@ class TreatChecklist extends HTMLElement {
         const isLast = this.currentStep === this.steps.length - 1;
 
         this.innerHTML = `
-      <div class="c-treat">
-        <div class="c-treat-steps">
+      <div class="flex flex-col gap-24">
+        <div class="flex justify-center gap-12">
           ${this.steps
               .map((s, i) => {
-                  let cls = 'c-treat-step-dot';
-                  if (i < this.currentStep) cls += ' c-treat-step-dot--done';
-                  if (i === this.currentStep) cls += ' c-treat-step-dot--active';
+                  let state = 'border-surface opacity-40';
+                  if (i < this.currentStep) state = 'border-success opacity-70';
+                  if (i === this.currentStep) state = 'border-secondary opacity-100';
+                  const cls = `flex h-40 w-40 items-center justify-center rounded-full border-2 transition duration-150 ${state}`;
                   return `<div class="${cls}">
               <img src="/src/assets/icons/${s.id}.svg" alt="" width="24" height="24" />
             </div>`;
@@ -68,11 +69,11 @@ class TreatChecklist extends HTMLElement {
               .join('')}
         </div>
 
-        <div class="c-treat-current">
-          <h3 class="c-treat-title">Étape ${this.currentStep + 1}/${this.steps.length}</h3>
-          <p class="c-treat-instruction">${step.title}</p>
+        <div class="flex flex-col gap-16">
+          <h3 class="text-sm text-muted">Étape ${this.currentStep + 1}/${this.steps.length}</h3>
+          <p class="text-lg font-semibold">${step.title}</p>
           <countdown-timer duration="${this.stepDuration}" autostart></countdown-timer>
-          <button type="button" class="c-btn c-btn--primary c-treat-next" id="next-step" disabled>
+          <button type="button" class="c-btn c-btn--primary mt-16" data-next-step disabled>
             ${isLast ? 'Terminer' : 'Étape suivante'}
           </button>
         </div>
@@ -81,7 +82,8 @@ class TreatChecklist extends HTMLElement {
 
         this.speak(step.title);
 
-        const nextBtn = this.querySelector('#next-step') as HTMLButtonElement;
+        const nextBtn = this.querySelector<HTMLButtonElement>('[data-next-step]');
+        if (!nextBtn) return;
         this.querySelector('countdown-timer')?.addEventListener('timer-end', () => {
             nextBtn.disabled = false;
         });

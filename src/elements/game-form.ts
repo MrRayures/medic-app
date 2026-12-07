@@ -7,10 +7,10 @@ class GameForm extends HTMLElement {
         const settings = await getSettings();
 
         this.innerHTML = `
-      <form class="c-form" id="game-form">
+      <form class="flex flex-col gap-20" id="game-form">
         <div class="c-field">
           <label class="c-label" for="game_name">
-            Nom de la partie <em>(obligatoire)</em>
+            Nom de la partie <em class="font-normal text-muted">(obligatoire)</em>
           </label>
           <input required class="c-input" type="text" id="game_name" autocomplete="off" />
         </div>
@@ -22,14 +22,14 @@ class GameForm extends HTMLElement {
 
         <div class="c-field">
           <label class="c-label" for="game_heal_time">
-            Temps de soin moyen <em>(en secondes)</em>
+            Temps de soin moyen <em class="font-normal text-muted">(en secondes)</em>
           </label>
           <input class="c-input" type="number" step="1" min="5" value="${settings.healTime}" id="game_heal_time" />
           <p class="c-hint">Par défaut 30s. Affecte les temps de diagnostic et de soins.</p>
         </div>
 
         <div class="c-field c-field--checkbox">
-          <input class="c-checkbox" type="checkbox" id="game_death" ${settings.death ? 'checked' : ''} />
+          <input class="h-20 w-20 accent-secondary" type="checkbox" id="game_death" ${settings.death ? 'checked' : ''} />
           <label class="c-label" for="game_death">Mort active ?</label>
           <p class="c-hint">Active le risque de décéder d'une blessure grave.</p>
         </div>

@@ -7,7 +7,7 @@ class VoiceSelector extends HTMLElement {
     async connectedCallback(): Promise<void> {
         if (!('speechSynthesis' in window)) {
             this.innerHTML =
-                '<p class="c-muted">Synthèse vocale non disponible sur cet appareil.</p>';
+                '<p class="text-sm text-muted">Synthèse vocale non disponible sur cet appareil.</p>';
             return;
         }
 
@@ -32,7 +32,7 @@ class VoiceSelector extends HTMLElement {
         const otherVoices = this.voices.filter((v) => !v.lang.startsWith('fr'));
 
         this.innerHTML = `
-            <div class="c-field">
+            <div class="c-field mb-12">
                 <label class="c-label" for="voice-select">Voix de synthèse</label>
                 <select class="c-input" id="voice-select">
                     <option value="">Par défaut</option>

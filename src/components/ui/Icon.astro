@@ -12,14 +12,7 @@ const { name, size = 24, class: className = '' } = Astro.props;
   alt=""
   width={size}
   height={size}
-  class:list={['c-icon', className]}
+  class:list={['inline-block shrink-0', className]}
   loading="lazy"
   decoding="async"
 />
-
-<style>
-  .c-icon {
-    display: inline-block;
-    flex-shrink: 0;
-  }
-</style>

@@ -8,7 +8,7 @@ import {
     getMergedInjuries,
     getMergedLocalisations,
 } from '../data/db';
-import type { Game, Player } from '../data/schema';
+import type { Game } from '../data/schema';
 import './player-form';
 import './body-selector';
 import './treat-checklist';
@@ -110,11 +110,9 @@ class GameRouter extends HTMLElement {
         const total = treatedPlayers.length;
         const deadCount = treatedPlayers.filter((p) => p.dead).length;
 
-        let playerListHTML = '';
-        if (total === 0) {
-            playerListHTML = '<p class="c-muted">Aucun patient pour le moment.</p>';
-        } else {
-            playerListHTML = `<ul class="c-patient-list">
+        let playerListHTML = '<p class="text-sm text-muted">Aucun patient pour le moment.</p>';
+        if (total > 0) {
+            playerListHTML = `<ul class="flex flex-col gap-8">
         ${[...treatedPlayers]
             .reverse()
             .map((p) => {
@@ -124,11 +122,11 @@ class GameRouter extends HTMLElement {
                     hour: '2-digit',
                     minute: '2-digit',
                 }).format(new Date(p.date));
-                return `<li class="c-patient-card">
+                return `<li class="flex items-center gap-12 rounded-md bg-surface px-16 py-12">
             <img src="/src/assets/icons/${icon}.svg" alt="" width="24" height="24" />
             <div>
-              <span class="c-patient-id">#${p.id}</span>
-              <span class="c-patient-status">${status} · ${time}</span>
+              <span class="mr-8 font-semibold">#${p.id}</span>
+              <span class="text-xs text-muted">${status} · ${time}</span>
             </div>
           </li>`;
             })
@@ -137,14 +135,14 @@ class GameRouter extends HTMLElement {
         }
 
         this.innerHTML = `
-      <div class="c-dashboard">
-        <div class="c-dashboard-header">
+      <div>
+        <div>
           <h1 class="c-view-title">${this.game.name}</h1>
-          <p class="c-muted">${total - deadCount} soigné(s) · ${deadCount} décédé(s)</p>
+          <p class="text-sm text-muted">${total - deadCount} soigné(s) · ${deadCount} décédé(s)</p>
         </div>
         <player-form game-id="${this.gameId}"></player-form>
-        <section style="margin-top:2.4rem">
-          <h2 style="font-size:1.6rem;margin-bottom:1.2rem">Patients (${total})</h2>
+        <section class="mt-24">
+          <h2 class="c-section-title">Patients (${total})</h2>
           ${playerListHTML}
         </section>
       </div>
@@ -188,15 +186,24 @@ class GameRouter extends HTMLElement {
             if (tl) mostLoc = `${tl.name} (${topL[1]})`;
         }
 
+        const stats: [string, string | number][] = [
+            ['Total patients', total],
+            ['Soigné(s)', total - deadCount],
+            ['Décédé(s)', deadCount],
+            ['Zone la plus touchée', mostLoc],
+            ['Blessure la plus courante', mostInjury],
+            ['Avec protection balistique', `${protectedPct}%`],
+        ];
+
         this.innerHTML = `
       <h2 class="c-view-title">Statistiques</h2>
-      <ul class="c-stats-list">
-        <li class="c-stats-item">Total patients <strong>${total}</strong></li>
-        <li class="c-stats-item">Soigné(s) <strong>${total - deadCount}</strong></li>
-        <li class="c-stats-item">Décédé(s) <strong>${deadCount}</strong></li>
-        <li class="c-stats-item">Zone la plus touchée <strong>${mostLoc}</strong></li>
-        <li class="c-stats-item">Blessure la plus courante <strong>${mostInjury}</strong></li>
-        <li class="c-stats-item">Avec protection balistique <strong>${protectedPct}%</strong></li>
+      <ul class="flex flex-col gap-12">
+        ${stats
+            .map(
+                ([label, value]) =>
+                    `<li class="flex justify-between rounded-md bg-surface px-16 py-10 text-sm">${label} <strong>${value}</strong></li>`,
+            )
+            .join('')}
       </ul>
     `;
     }
@@ -207,7 +214,7 @@ class GameRouter extends HTMLElement {
 
         this.innerHTML = `
       <h2 class="c-view-title">Options de la partie</h2>
-      <form id="game-options-form" class="c-form">
+      <form id="game-options-form" class="flex flex-col gap-20">
         <div class="c-field">
           <label class="c-label" for="opt_name">Nom</label>
           <input class="c-input" type="text" id="opt_name" value="${this.game.name}" />
@@ -221,7 +228,7 @@ class GameRouter extends HTMLElement {
           <input class="c-input" type="number" id="opt_heal_time" value="${this.game.settings.healTime}" min="5" step="1" />
         </div>
         <div class="c-field c-field--checkbox">
-          <input class="c-checkbox" type="checkbox" id="opt_death" ${this.game.settings.death ? 'checked' : ''} />
+          <input class="h-20 w-20 accent-secondary" type="checkbox" id="opt_death" ${this.game.settings.death ? 'checked' : ''} />
           <label class="c-label" for="opt_death">Mort active</label>
         </div>
         <div class="c-actions">
@@ -278,12 +285,12 @@ class GameRouter extends HTMLElement {
         const protection = params.get('protection') === 'true';
 
         this.innerHTML = `
-      <div class="c-diagnostic">
-        <div class="c-diagnostic-bar">
-          <div class="c-diagnostic-progress" id="diag-progress"></div>
+      <div class="flex flex-col items-center gap-16 pt-48" aria-live="polite">
+        <div class="h-6 overflow-hidden rounded-sm bg-surface w-full">
+          <div class="h-full w-full origin-left scale-x-0 bg-secondary transition-transform duration-100 ease-linear" data-diag-progress></div>
         </div>
-        <p class="c-diagnostic-msg" id="diag-msg">Merci de patienter...</p>
-        <p class="c-diagnostic-percent" id="diag-percent">0%</p>
+        <p class="text-center text-sm text-muted" data-diag-msg>Merci de patienter...</p>
+        <p class="text-xl font-bold text-secondary" data-diag-percent>0%</p>
       </div>
     `;
 
@@ -300,9 +307,10 @@ class GameRouter extends HTMLElement {
         const healTime = this.game.settings.healTime;
         const diagDuration = Math.max(2, Math.floor(healTime / 3 / 3));
 
-        const progress = this.querySelector('#diag-progress') as HTMLElement;
-        const percentEl = this.querySelector('#diag-percent') as HTMLElement;
-        const msgEl = this.querySelector('#diag-msg') as HTMLElement;
+        const progress = this.querySelector<HTMLElement>('[data-diag-progress]');
+        const percentEl = this.querySelector<HTMLElement>('[data-diag-percent]');
+        const msgEl = this.querySelector<HTMLElement>('[data-diag-msg]');
+        if (!progress || !percentEl || !msgEl) return;
 
         const intervalMs = 100;
         const totalSteps = (diagDuration * 1000) / intervalMs;
@@ -311,7 +319,7 @@ class GameRouter extends HTMLElement {
         const timer = setInterval(async () => {
             current++;
             const pct = (current / totalSteps) * 100;
-            progress.style.width = `${pct}%`;
+            progress.style.transform = `scaleX(${pct / 100})`;
             percentEl.textContent = `${Math.floor(pct)}%`;
 
             if ([20, 50, 80].some((t) => pct >= t && pct < t + 1)) {
@@ -408,14 +416,14 @@ class GameRouter extends HTMLElement {
             : 'Le traitement a été effectué avec succès.';
 
         this.innerHTML = `
-      <div class="c-result">
-        <div class="c-result-icon">
+      <div class="flex flex-col items-center gap-16 pt-48 text-center">
+        <div>
           <img src="/src/assets/icons/${icon}.svg" alt="" width="64" height="64" />
         </div>
-        <h2 class="c-result-title">${title}</h2>
-        ${injury ? `<p class="c-result-injury">${injury.name}</p>` : ''}
-        <p class="c-result-message">${message}</p>
-        <div class="c-result-actions">
+        <h2 class="text-xl font-bold">${title}</h2>
+        ${injury ? `<p class="text-base text-secondary">${injury.name}</p>` : ''}
+        <p class="text-sm text-muted">${message}</p>
+        <div class="mt-24 flex w-full max-w-[28rem] flex-col gap-12">
           <button type="button" class="c-btn c-btn--primary" id="new-patient">Soigner un nouveau joueur</button>
           <button type="button" class="c-btn c-btn--secondary" id="back-dashboard">Retour au tableau de bord</button>
         </div>

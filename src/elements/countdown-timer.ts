@@ -6,11 +6,11 @@ class CountdownTimer extends HTMLElement {
         const duration = Number(this.getAttribute('duration') ?? 10);
 
         this.innerHTML = `
-      <div class="c-timer">
-        <div class="c-timer-bar">
-          <div class="c-timer-progress" id="timer-bar"></div>
+      <div class="flex w-full items-center gap-12">
+        <div class="h-6 overflow-hidden rounded-sm bg-surface flex-1">
+          <div class="h-full w-full origin-left scale-x-0 bg-secondary transition-transform duration-100 ease-linear" data-timer-bar></div>
         </div>
-        <span class="c-timer-percent" id="timer-percent">0%</span>
+        <span class="min-w-36 text-right text-xs font-semibold" data-timer-percent aria-live="polite">0%</span>
       </div>
     `;
 
@@ -29,13 +29,14 @@ class CountdownTimer extends HTMLElement {
         const totalSteps = (duration * 1000) / intervalMs;
         let current = 0;
 
-        const bar = this.querySelector('#timer-bar') as HTMLElement;
-        const percent = this.querySelector('#timer-percent') as HTMLElement;
+        const bar = this.querySelector<HTMLElement>('[data-timer-bar]');
+        const percent = this.querySelector<HTMLElement>('[data-timer-percent]');
+        if (!bar || !percent) return;
 
         this.intervalId = window.setInterval(() => {
             current++;
             const pct = (current / totalSteps) * 100;
-            bar.style.width = `${pct}%`;
+            bar.style.transform = `scaleX(${pct / 100})`;
             percent.textContent = `${Math.floor(pct)}%`;
 
             if (current >= totalSteps) {

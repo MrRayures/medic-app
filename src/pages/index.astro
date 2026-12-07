@@ -1,97 +1,47 @@
 ---
 import AppLayout from '../layouts/AppLayout.astro';
 import Icon from '../components/ui/Icon.astro';
+
+interface MenuItem {
+  href: string;
+  icon: string;
+  label: string;
+  primary?: boolean;
+}
+
+const menu: MenuItem[] = [
+  { href: '/game/new', icon: 'file-plus', label: 'Nouvelle partie', primary: true },
+  { href: '/game/load', icon: 'upload', label: 'Charger une partie' },
+  { href: '/options', icon: 'settings', label: 'Options' },
+];
 ---
 <AppLayout title="Accueil">
-  <div class="c-home">
-    <h1 class="c-home-title">
+  <div class="flex flex-col items-center gap-24 pt-48 text-center">
+    <h1 class="flex items-center gap-16 text-xl">
       <img src="/src/assets/images/logo.svg" alt="" width="64" height="64" />
       Medic App
     </h1>
-    <p class="c-home-subtitle">Assistant médic pour l'airsoft</p>
+    <p class="text-sm text-muted">Assistant médic pour l'airsoft</p>
 
-    <nav class="c-home-menu" aria-label="Menu principal">
-      <ul class="c-home-menu-list">
-        <li>
-          <a href="/game/new" class="c-tile c-tile--primary">
-            <Icon name="file-plus" size={32} />
-            <span>Nouvelle partie</span>
-          </a>
-        </li>
-        <li>
-          <a href="/game/load" class="c-tile">
-            <Icon name="upload" size={32} />
-            <span>Charger une partie</span>
-          </a>
-        </li>
-        <li>
-          <a href="/options" class="c-tile">
-            <Icon name="settings" size={32} />
-            <span>Options</span>
-          </a>
-        </li>
+    <nav class="mt-24 w-full max-w-[36rem]" aria-label="Menu principal">
+      <ul class="grid gap-16">
+        {menu.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                'flex items-center gap-16 rounded-lg border px-24 py-20 text-base font-medium no-underline transition-colors duration-150',
+                item.primary
+                  ? 'border-secondary bg-surface hover:bg-secondary/15'
+                  : 'border-surface hover:border-secondary hover:bg-surface',
+              ]}
+            >
+              <Icon name={item.icon} size={32} />
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   </div>
 </AppLayout>
-
-<style lang="scss">
-  .c-home {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2.4rem;
-    padding-block-start: 4.8rem;
-    text-align: center;
-  }
-
-  .c-home-title {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-    font-size: clamp(2.4rem, 4vw, 3.2rem);
-  }
-
-  .c-home-subtitle {
-    color: var(--color-muted);
-    font-size: 1.4rem;
-  }
-
-  .c-home-menu {
-    width: 100%;
-    max-width: 36rem;
-    margin-block-start: 2.4rem;
-  }
-
-  .c-home-menu-list {
-    display: grid;
-    gap: 1.6rem;
-  }
-
-  .c-tile {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-    padding: 2rem 2.4rem;
-    border: 1px solid var(--color-surface);
-    border-radius: 0.8rem;
-    text-decoration: none;
-    font-size: 1.6rem;
-    font-weight: 500;
-    transition: background 150ms ease, border-color 150ms ease;
-
-    &:hover {
-      background: var(--color-surface);
-      border-color: var(--color-secondary);
-    }
-  }
-
-  .c-tile--primary {
-    background: var(--color-surface);
-    border-color: var(--color-secondary);
-
-    &:hover {
-      background: color-mix(in srgb, var(--color-secondary) 15%, transparent);
-    }
-  }
-</style>

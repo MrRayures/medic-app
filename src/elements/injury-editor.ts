@@ -1,10 +1,10 @@
 import {
-    initDB,
+    exportAll,
     getMergedInjuries,
     getMergedLocalisations,
-    resetCustom,
-    exportAll,
     importAll,
+    initDB,
+    resetCustom,
 } from '../data/db';
 import type { Injury, Localisation } from '../data/schema';
 
@@ -25,15 +25,15 @@ class InjuryEditor extends HTMLElement {
 
     private render(): void {
         this.innerHTML = `
-      <div class="c-editor">
-        <section class="c-editor-section">
-          <h2>Blessures (${this.injuries.length})</h2>
-          <ul class="c-editor-list">
+      <div class="flex flex-col gap-32">
+        <section>
+          <h2 class="c-section-title">Blessures (${this.injuries.length})</h2>
+          <ul class="flex flex-col gap-6">
             ${this.injuries
                 .map(
                     (inj) => `
-              <li class="c-editor-item">
-                <div class="c-editor-item-info">
+              <li class="flex items-center justify-between rounded-md bg-surface px-16 py-10 text-sm">
+                <div class="flex items-center gap-8">
                   <img src="/src/assets/icons/${inj.id}.svg" alt="" width="20" height="20" onerror="this.style.display='none'" />
                   <span>${inj.name}</span>
                   <span class="c-badge">${inj.steps.length} étape(s)</span>
@@ -46,13 +46,13 @@ class InjuryEditor extends HTMLElement {
           </ul>
         </section>
 
-        <section class="c-editor-section">
-          <h2>Zones corporelles (${this.localisations.length})</h2>
-          <ul class="c-editor-list">
+        <section>
+          <h2 class="c-section-title">Zones corporelles (${this.localisations.length})</h2>
+          <ul class="flex flex-col gap-6">
             ${this.localisations
                 .map(
                     (loc) => `
-              <li class="c-editor-item">
+              <li class="flex items-center justify-between rounded-md bg-surface px-16 py-10 text-sm">
                 <span>${loc.name}</span>
                 <span class="c-badge">${loc.injury.length} blessures</span>
               </li>
@@ -62,8 +62,8 @@ class InjuryEditor extends HTMLElement {
           </ul>
         </section>
 
-        <section class="c-editor-section">
-          <h2>Données</h2>
+        <section>
+          <h2 class="c-section-title">Données</h2>
           <div class="c-actions">
             <button type="button" class="c-btn c-btn--secondary" id="export-btn">Exporter (JSON)</button>
             <label class="c-btn c-btn--secondary" for="import-file">

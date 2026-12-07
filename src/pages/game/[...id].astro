@@ -2,38 +2,48 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/ui/Icon.astro';
 
-export function getStaticPaths() {
+interface NavItem {
+  route: string;
+  icon: string;
+  label: string;
+}
+
+export function getStaticPaths(): { params: { id: undefined } }[] {
   return [{ params: { id: undefined } }];
 }
+
+const nav: NavItem[] = [
+  { route: 'dashboard', icon: 'shield-plus', label: 'Soins' },
+  { route: 'stats', icon: 'chart-pie', label: 'Stats' },
+  { route: 'options', icon: 'settings', label: 'Options' },
+];
 ---
 <BaseLayout title="Partie en cours">
-  <header class="c-game-header">
-    <div class="c-game-header-content">
-      <a href="/" class="c-game-header-logo">
+  <header class="sticky top-0 z-sticky border-b border-surface bg-bg">
+    <div class="flex items-center justify-between px-24 py-12">
+      <a href="/">
         <img src="/src/assets/images/logo.svg" alt="Medic App" width="36" height="36" />
       </a>
-      <nav class="c-game-nav" aria-label="Navigation partie">
-        <button type="button" class="c-game-nav-link" data-route="dashboard">
-          <Icon name="shield-plus" size={20} />
-          <span>Soins</span>
-        </button>
-        <button type="button" class="c-game-nav-link" data-route="stats">
-          <Icon name="chart-pie" size={20} />
-          <span>Stats</span>
-        </button>
-        <button type="button" class="c-game-nav-link" data-route="options">
-          <Icon name="settings" size={20} />
-          <span>Options</span>
-        </button>
+      <nav class="flex gap-8" aria-label="Navigation partie">
+        {nav.map((item) => (
+          <button
+            type="button"
+            class="flex items-center gap-4 rounded-sm px-12 py-6 text-xs opacity-70 transition duration-150 hover:bg-surface hover:opacity-100"
+            data-route={item.route}
+          >
+            <Icon name={item.icon} size={20} />
+            <span>{item.label}</span>
+          </button>
+        ))}
       </nav>
     </div>
   </header>
 
-  <main class="c-game-main">
+  <main class="mx-auto min-h-[calc(100dvh-12rem)] max-w-content p-24">
     <game-router></game-router>
   </main>
 
-  <footer class="c-game-footer">
+  <footer class="flex justify-center border-t border-surface p-16">
     <a href="/" class="c-btn c-btn--ghost c-btn--sm">Quitter la partie</a>
   </footer>
 </BaseLayout>
@@ -41,62 +51,10 @@ export function getStaticPaths() {
 <script>
   import '../../elements/game-router';
 
-  document.querySelectorAll('[data-route]').forEach((btn) => {
+  document.querySelectorAll<HTMLElement>('[data-route]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      window.location.hash = (btn as HTMLElement).dataset.route!;
+      const route = btn.dataset.route;
+      if (route) window.location.hash = route;
     });
   });
 </script>
-
-<style lang="scss">
-  .c-game-header {
-    position: sticky;
-    top: 0;
-    z-index: var(--z-sticky);
-    background: var(--color-bg);
-    border-block-end: 1px solid var(--color-surface);
-  }
-
-  .c-game-header-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.2rem 2.4rem;
-  }
-
-  .c-game-nav {
-    display: flex;
-    gap: 0.8rem;
-  }
-
-  .c-game-nav-link {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 1.2rem;
-    border-radius: 0.4rem;
-    font-size: 1.2rem;
-    text-decoration: none;
-    opacity: 0.7;
-    transition: opacity 150ms ease, background 150ms ease;
-
-    &:hover {
-      opacity: 1;
-      background: var(--color-surface);
-    }
-  }
-
-  .c-game-main {
-    max-width: 48rem;
-    margin-inline: auto;
-    padding: 2.4rem;
-    min-height: calc(100dvh - 12rem);
-  }
-
-  .c-game-footer {
-    display: flex;
-    justify-content: center;
-    padding: 1.6rem;
-    border-block-start: 1px solid var(--color-surface);
-  }
-</style>

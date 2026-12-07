@@ -10,13 +10,13 @@ interface Props {
 const { title, description, backHref } = Astro.props;
 ---
 <BaseLayout title={title} description={description}>
-  <header class="c-header">
-    <div class="c-header-content">
-      <a href="/" class="c-header-logo">
+  <header class="sticky top-0 z-sticky border-b border-surface bg-bg">
+    <div class="flex items-center justify-between px-24 py-12">
+      <a href="/">
         <img src="/src/assets/images/logo.svg" alt="Medic App" width="45" height="45" />
       </a>
       {backHref && (
-        <a href={backHref} class="c-header-back">
+        <a href={backHref} class="flex items-center gap-8 text-sm no-underline opacity-70 transition-opacity hover:opacity-100">
           <img src="/src/assets/icons/arrow-left.svg" alt="" width="16" height="16" />
           <span>Retour</span>
         </a>
@@ -26,48 +26,7 @@ const { title, description, backHref } = Astro.props;
       </nav>
     </div>
   </header>
-  <main class="c-content">
+  <main class="mx-auto max-w-content p-24 pb-64">
     <slot />
   </main>
 </BaseLayout>
-
-<style lang="scss">
-  .c-header {
-    position: sticky;
-    top: 0;
-    z-index: var(--z-sticky);
-    background: var(--color-bg);
-    border-block-end: 1px solid var(--color-surface);
-  }
-
-  .c-header-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.2rem 2.4rem;
-  }
-
-  .c-header-logo img {
-    display: block;
-  }
-
-  .c-header-back {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    font-size: 1.4rem;
-    text-decoration: none;
-    opacity: 0.7;
-
-    &:hover {
-      opacity: 1;
-    }
-  }
-
-  .c-content {
-    max-width: 48rem;
-    margin-inline: auto;
-    padding: 2.4rem;
-    padding-block-end: 6.4rem;
-  }
-</style>
