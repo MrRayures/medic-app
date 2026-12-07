@@ -3,13 +3,14 @@
 ## Architecture
 
 - Static output (`output: 'static'`), every page prerendered
-- Zero client JS by default; interactivity = custom elements (see `elements.md`),
-  loaded by a `<script>` in the page — no `client:*` framework islands
-- `is:inline` scripts only for what must run before paint (theme, SW registration)
+- Zero client JS except on interactive screens: one Svelte island (`client:load`) per page
+  (see `svelte.md`); legacy custom elements (`elements.md`) are being migrated away
+- `is:inline` scripts only for what must run before paint
 
 ## Components
 
-- `.astro` for static UI, in `src/components/<group>/PascalCase.astro`
+- `.astro` for pages, layouts and stateless structure (`src/components/layout/`);
+  every reusable UI element is a Svelte component (`src/components/ui/`, `game/`)
 - Typed `interface Props`, destructured in the frontmatter with defaults
 - Layouts in `src/layouts/` (`BaseLayout` = document shell, `AppLayout` = app chrome)
 
