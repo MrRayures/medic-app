@@ -26,7 +26,7 @@ class BodySelector extends HTMLElement {
         </div>
       </div>
 
-      <dialog class="w-[90%] max-w-[32rem] rounded-xl border border-muted bg-surface p-24 text-primary backdrop:bg-black/70" data-protection-dialog>
+      <dialog class="m-auto w-[90%] max-w-[32rem] rounded-xl border border-muted bg-surface p-24 text-primary backdrop:bg-black/70" data-protection-dialog>
         <h2 class="mb-12 text-lg">Protection balistique</h2>
         <p>Le joueur dispose-t-il d'une protection balistique au niveau de la blessure ?</p>
         <div class="mt-24 flex gap-12">

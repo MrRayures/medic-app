@@ -1,6 +1,59 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Design tokens — single source of truth (see .claude/rules/tailwind.md)
+   Root font-size is 62.5%: 1rem = 10px, spacing numbers are px (p-16 = 1.6rem)
+   ========================================================================== */
+
+@theme {
+    --spacing: 0.1rem;
+
+    --color-primary: #ffffff;
+    --color-secondary: #2dedf5;
+    --color-bg: #111111;
+    --color-surface: #1a1a2e;
+    --color-muted: #888888;
+    --color-danger: #ff4444;
+    --color-success: #44ff88;
+
+    --font-primary: 'Fira Code', monospace;
+
+    --text-*: initial;
+    --text-xs: clamp(1rem, 0.5vw + 0.8rem, 1.2rem);
+    --text-sm: clamp(1.2rem, 0.5vw + 1rem, 1.4rem);
+    --text-base: clamp(1.4rem, 0.5vw + 1.2rem, 1.6rem);
+    --text-lg: clamp(1.8rem, 1vw + 1.4rem, 2.4rem);
+    --text-xl: clamp(2.4rem, 1.5vw + 1.8rem, 3.2rem);
+
+    --radius-*: initial;
+    --radius-sm: 0.4rem;
+    --radius-md: 0.6rem;
+    --radius-lg: 0.8rem;
+    --radius-xl: 1.2rem;
+
+    --container-content: 48rem;
+}
+
+/* Named z-index layers */
+@utility z-above {
+    z-index: 1;
+}
+
+@utility z-sticky {
+    z-index: 50;
+}
+
+@utility z-fixed {
+    z-index: 100;
+}
+
+@utility z-overlay {
+    z-index: 5000;
+}
+
+@utility z-modal {
+    z-index: 6000;
+}
 
 /* ==========================================================================
    Base
@@ -54,9 +107,15 @@
         text-decoration-skip-ink: auto;
     }
 
+    /* Tailwind 4 preflight uses cursor: default on buttons */
+    button:not(:disabled),
+    [role='button']:not(:disabled) {
+        cursor: pointer;
+    }
+
     :focus-visible {
-        outline: 2px dotted theme('colors.secondary');
-        outline-offset: theme('spacing.4');
+        outline: 2px dotted var(--color-secondary);
+        outline-offset: calc(var(--spacing) * 4);
     }
 
     @media (prefers-reduced-motion: reduce) {

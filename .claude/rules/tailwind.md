@@ -1,14 +1,16 @@
 # Tailwind — Styling Conventions
 
-Tailwind CSS 3 is the styling system. No SCSS: global styles are plain CSS in `src/styles/`.
+Tailwind CSS 4 (`@tailwindcss/vite`) is the styling system. No SCSS: global styles are plain CSS in `src/styles/`.
 
 ## Design tokens
 
-- `tailwind.config.mjs` is the **single source of truth** for colors, fonts, font sizes,
-  spacing, radii and z-index — extend the default theme, never override it
-- CSS custom properties needed outside Tailwind (e.g. inside a `<dialog>` backdrop) are
-  derived from the config in `:root` with `theme()` — never redefine a value by hand
-- Root font-size is 62.5% → `1rem = 10px`; spacing tokens are named in px (`gap-16` = 1.6rem)
+- The `@theme` block of `src/styles/global.css` is the **single source of truth** for colors,
+  fonts, font sizes, radii and max widths (`--container-*`); there is no `tailwind.config`
+- Font sizes and radii reset their namespace (`--text-*: initial`) so only project values exist
+- Named z-index layers are `@utility` classes (`z-sticky`, `z-overlay`…)
+- In plain CSS use the generated variables (`var(--color-secondary)`) — never a hand-written value
+- Root font-size is 62.5% → `1rem = 10px`; `--spacing: 0.1rem` makes every number a px value
+  (`gap-16` = 1.6rem = 16px, `w-40` = 40px)
 
 ## Arbitrary values
 

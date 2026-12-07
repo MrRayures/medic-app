@@ -1,12 +1,12 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
-import AstroPWA from '@vite-pwa/astro';
+import tailwindcss from '@tailwindcss/vite';
+import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
 
 export default defineConfig({
     output: 'static',
+    // Astro 7 defaults to 'jsx', which drops whitespace between inline elements
+    compressHTML: true,
     integrations: [
-        // Base styles are imported by src/styles/global.css (@tailwind directives)
-        tailwind({ applyBaseStyles: false }),
         AstroPWA({
             registerType: 'autoUpdate',
             manifest: {
@@ -23,11 +23,14 @@ export default defineConfig({
                     { src: '/web-app-manifest-512x512.png', sizes: '512x512', type: 'image/png' },
                 ],
             },
-            workbox: {
+            generateSW: {
                 globPatterns: ['**/*.{html,js,css,svg,png,woff2}'],
                 navigateFallback: '/game/index.html',
                 navigateFallbackAllowlist: [/^\/game\/.+/],
             },
         }),
     ],
+    vite: {
+        plugins: [tailwindcss()],
+    },
 });

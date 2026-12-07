@@ -5,8 +5,8 @@ Detailed conventions live in `.claude/rules/` — this file only sets how to wor
 
 ## Stack
 
-Astro 5 (static) · TypeScript strict · vanilla custom elements · Tailwind CSS 3 ·
-IndexedDB (`idb`) · `@vite-pwa/astro` · Vitest · ESLint · Prettier · npm (Node 22, Volta)
+Astro 7 (static) · TypeScript strict · vanilla custom elements · Tailwind CSS 4 ·
+IndexedDB (`idb`) · `@vite-pwa/astro` · Vitest · ESLint · Prettier · npm (Node 22.23+, Volta)
 
 ## Map
 
