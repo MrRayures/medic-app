@@ -48,6 +48,9 @@ export default defineConfig({
                 navigateFallback: '/game/index.html',
                 navigateFallbackAllowlist: [/^\/game\/.+/],
             },
+            // Precache pages under both /game/stats and /game/stats/ (directory build format);
+            // without it /game/index.html is missing and the service worker fails to start
+            experimental: { directoryAndTrailingSlashHandler: true },
         }),
     ],
     vite: {
