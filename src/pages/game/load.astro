@@ -1,12 +1,10 @@
 ---
 import AppLayout from '../../layouts/AppLayout.astro';
+import GameListScreen from '../../components/game/GameListScreen.svelte';
+import { PageTitle } from '../../components/ui';
 ---
 
 <AppLayout title="Charger une partie" backHref="/">
-    <h1 class="c-view-title">Parties sauvegardées</h1>
-    <game-list></game-list>
+    <PageTitle>Parties sauvegardées</PageTitle>
+    <GameListScreen client:load />
 </AppLayout>
-
-<script>
-    import '../../elements/game-list';
-</script>

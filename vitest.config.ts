@@ -6,10 +6,13 @@ export default defineConfig({
         environment: 'node',
         include: ['tests/**/*.test.ts'],
         setupFiles: ['fake-indexeddb/auto'],
+        // Deterministic date formatting in tests
+        env: { TZ: 'UTC' },
     },
     resolve: {
         alias: {
             '@data': '/src/data',
+            '@lib': '/src/lib',
             '@elements': '/src/elements',
             '@components': '/src/components',
             '@layouts': '/src/layouts',
