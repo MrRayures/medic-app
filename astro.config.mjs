@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import svelte from '@astrojs/svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
 
@@ -7,6 +8,7 @@ export default defineConfig({
     // Astro 7 defaults to 'jsx', which drops whitespace between inline elements
     compressHTML: true,
     integrations: [
+        svelte(),
         AstroPWA({
             registerType: 'autoUpdate',
             manifest: {

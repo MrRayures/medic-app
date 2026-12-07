@@ -11,15 +11,17 @@
         "preview": "astro preview",
         "format": "prettier --write .",
         "lint": "eslint .",
-        "check": "astro check",
+        "check": "astro check && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
         "test": "vitest run",
         "test:watch": "vitest",
         "verify": "npm run lint && npm run check && npm test && npm run build"
     },
     "dependencies": {
+        "@astrojs/svelte": "^9.1.6",
         "@vite-pwa/astro": "^2.0.5",
         "astro": "^7.4.14",
-        "idb": "^8.0.0"
+        "idb": "^8.0.0",
+        "svelte": "^5.60.2"
     },
     "devDependencies": {
         "@astrojs/check": "^0.9.12",
@@ -27,10 +29,13 @@
         "@tailwindcss/vite": "^4.3.5",
         "eslint": "^10.16.0",
         "eslint-plugin-astro": "^3.2.3",
+        "eslint-plugin-svelte": "^3.24.1",
         "fake-indexeddb": "^6.0.0",
         "globals": "^17.15.0",
         "prettier": "^3.6.0",
         "prettier-plugin-astro": "^1.1.2",
+        "prettier-plugin-svelte": "^4.2.0",
+        "svelte-check": "^4.7.9",
         "tailwindcss": "^4.3.5",
         "typescript": "^5.6.0",
         "typescript-eslint": "^8.74.0",
