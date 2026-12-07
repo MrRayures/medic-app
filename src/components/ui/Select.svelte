@@ -15,7 +15,7 @@
     {id}
     bind:value
     {onchange}
-    class="min-h-48 rounded-md border border-muted bg-surface px-16 py-10 text-base text-primary focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-secondary"
+    class="min-h-48 w-full min-w-0 rounded-md border border-muted bg-surface px-16 py-10 text-base text-primary focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-secondary"
 >
     {@render children()}
 </select>
