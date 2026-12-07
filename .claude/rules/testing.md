@@ -1,33 +1,35 @@
-# Testing — Project Conventions
+# Testing & Verification
 
-## Strategy
+## When to verify
 
-- Unit tests: utilities, hooks, pure functions
-- Component tests: UI logic, user interactions
-- E2E tests: critical user journeys only
-
-## Conventions
-
-- Test file co-located: `Component.test.tsx`
-- Describe/it pattern: "should [expected behavior]"
-- No skipped tests without explanation (comment why)
-- Each test: Arrange → Act → Assert
-
-## Coverage
-
-- Aim for meaningful coverage, not 100%
-- Always test: edge cases, error states, async flows, boundaries
-- Never test: implementation details, framework internals, CSS
+- **While iterating on a branch**: no mandatory checks — keep the loop fast.
+  Run `npm test` or `npm run check` only when touching risky logic (data layer, migrations).
+- **Before a release / hotfix**: `npm run verify` must pass with 0 errors
+  (`lint` → `check` → `test` → `build`), then a manual pass on `npm run preview`.
+- Never claim a release is ready if `verify` fails.
 
 ## Tools
 
-- Runner: [to configure]
-- DOM queries: Testing Library (prefer user-centric: getByRole, getByText)
-- Mocking: minimal — prefer real implementations
-- E2E: Playwright or Cypress
+- Runner: **Vitest** (`npm test`, `npm run test:watch`)
+- IndexedDB in tests: `fake-indexeddb` (`import 'fake-indexeddb/auto'`)
+- Type check: `npm run check` (`astro check`, covers `.astro` + `.ts`)
+- Lint: `npm run lint` (ESLint flat config, `eslint.config.mjs`)
+
+## Conventions
+
+- Tests live in `tests/`, mirroring `src/` (`src/data/db.ts` → `tests/data/db.test.ts`)
+- File name: `<module>.test.ts`
+- `describe` per module/function, `it('should …')`
+- Arrange → Act → Assert, one behavior per test
+- No skipped test without a comment explaining why
+
+## What to test
+
+- Always: `src/data/` (db, merges, import/export, migrations), pure utilities, game logic
+- Custom elements: rendering logic extracted into pure functions is tested; DOM wiring is checked manually
+- Never: CSS, framework internals, implementation details
 
 ## Async
 
-- Use waitFor / findBy for async assertions
-- Never use arbitrary sleep/setTimeout in tests
-- Mock network requests, not internal functions
+- `await` every async assertion — no arbitrary `setTimeout` in tests
+- Reset IndexedDB state between tests (new DB name or delete it in `beforeEach`)

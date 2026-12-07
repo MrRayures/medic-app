@@ -21,8 +21,15 @@
 ## Imports
 
 - Type-only imports: `import type { Foo } from './bar'`
-- Organize: external → internal → relative → types
-- No circular imports
+- Organize: external → internal (`@data/…` aliases) → relative → types
+- No circular imports, no unused imports or dead code
+
+## Files & naming
+
+- PascalCase for Astro components, kebab-case for custom element files, camelCase for utils
+- Co-locate related code; barrel `index.ts` only for public APIs
+- Functions ≤ 30 lines — extract helpers beyond that
+- No `console.log` (only `console.warn` / `console.error` with context)
 
 ## Error Handling
 

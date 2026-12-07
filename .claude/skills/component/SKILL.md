@@ -1,28 +1,34 @@
 # /component [name]
 
-Scaffold a new component.
+Scaffold a new component. Pick the right kind first:
+
+- **Static UI** (no client logic) → Astro component
+- **Interactive UI** → custom element (see `.claude/rules/elements.md`)
 
 ## Files Created
 
+Astro component:
+
 ```
-src/components/{Name}/
-├── {Name}.tsx        # Implementation
-├── {Name}.scss  # Styles
-├── {Name}.test.tsx   # Tests
-└── index.ts          # Public export
+src/components/{group}/{Name}.astro
+```
+
+Custom element:
+
+```
+src/elements/{kebab-name}.ts        # class + customElements.define
+tests/elements/{kebab-name}.test.ts  # only for extracted pure logic
 ```
 
 ## Conventions
 
-- Typed Props interface with JSDoc
-- Default export for the component
-- Named export for types
+- Typed `Props` interface (Astro) or typed attributes/getters (custom element)
+- Named exports, explicit return types
 - Semantic HTML, accessible markup
-- BEM flat selectors with c- prefix
+- Tailwind utilities in markup; `c-` component class only if reused 3+ times
 
 ## Post-creation Checklist
 
-1. Renders without errors
-2. Keyboard accessible
-3. Props documented
-4. Basic test passes
+1. Renders without errors (`npm run dev`)
+2. Keyboard accessible, visible `:focus-visible`
+3. Listeners removed in `disconnectedCallback` (custom element)

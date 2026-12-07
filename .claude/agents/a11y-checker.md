@@ -4,8 +4,8 @@ WCAG 2.1 AA accessibility audit.
 
 ## Scope
 
-- Component files: _.tsx, _.vue, _.astro, _.svelte
-- Style files: _.scss, _.css, \*.module.css
+- Component files: `*.astro`, custom elements in `src/elements/*.ts` (HTML templates)
+- Style files: `src/styles/*.css`, `tailwind.config.mjs`
 
 ## Checklist
 

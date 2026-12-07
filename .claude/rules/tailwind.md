@@ -1,30 +1,49 @@
-# Tailwind — Project Conventions
+# Tailwind — Styling Conventions
 
-## Utility-First
+Tailwind CSS 3 is the styling system. No SCSS: global styles are plain CSS in `src/styles/`.
 
-- Use utility classes directly in templates
-- Extract to @apply only after 3+ identical patterns
-- Never mix Tailwind utilities with custom CSS for the same property
+## Design tokens
 
-## Design Tokens
+- `tailwind.config.mjs` is the **single source of truth** for colors, fonts, font sizes,
+  spacing, radii and z-index — extend the default theme, never override it
+- CSS custom properties needed outside Tailwind (e.g. inside a `<dialog>` backdrop) are
+  derived from the config in `:root` with `theme()` — never redefine a value by hand
+- Root font-size is 62.5% → `1rem = 10px`; spacing tokens are named in px (`gap-16` = 1.6rem)
 
-- Define ALL values in tailwind.config — never hardcode
-- Use theme() in custom CSS when needed
-- Extend default theme, don't override
+## Arbitrary values
 
-## Responsive
+- No `[...]` value when a token exists — use the token
+- A missing value that will be reused → add a token in the config
+- Allowed for one-off layout values only: `min-h-[50vh]`, `w-[90%]`, `max-w-[32rem]`
 
-- Mobile-first: sm: md: lg: xl: 2xl:
-- Group responsive variants together per element
-- Use container queries where applicable
+## Utility-first
 
-## Components
+- Utilities directly in the markup: `.astro` templates and HTML strings in `src/elements/*.ts`
+- States with variants: `hover:`, `focus-visible:`, `disabled:`, `backdrop:`, `landscape:`
+- Responsive: mobile-first `sm: md: lg:`, grouped per element
+- Long class lists: order layout → box → typography → color → state
 
-- Use @apply for component base styles only
-- Dynamic styles: use class binding, not inline styles
-- Document variants in component comments
+## Component classes (`@apply`)
 
-## Dark Mode
+- Only for patterns used **3+ times** (buttons, inputs, labels, badges, dialogs, cards…)
+- Declared in `src/styles/global.css` inside `@layer components`, with the `c-` prefix
+- Flat naming: `.c-btn`, `.c-btn--primary`, `.c-field-label` — never `.c-btn .icon`
+- A component class must not be mixed with a utility that overrides one of its properties
+- Single-use classes are not allowed — write the utilities in the markup instead
+- Modifiers (`.c-btn--ghost`, `.c-field--checkbox`) belong to their component and may be used once
+- Repeated markup in a template → render it from an array with `map()`, not a new class
+- Classes used as JS hooks use `js-` prefix or a `data-` attribute, never a styling class
 
-- Use dark: variant consistently
-- Test both modes for every component
+## Scoped styles
+
+- Prefer utilities over `<style>` blocks in `.astro` files
+- `<style>` only for what Tailwind cannot express (keyframes, complex selectors)
+
+## Motion
+
+- Transitions with `transition-*` / `duration-*` utilities, transforms and opacity only
+- Respect `motion-reduce:` / `prefers-reduced-motion`
+
+## Dark mode
+
+- The app is dark-only (airsoft night use): no `dark:` variants needed

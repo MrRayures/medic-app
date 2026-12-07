@@ -19,7 +19,7 @@ Create a distinctive, production-grade frontend interface.
 ### 3. Build
 
 - Write semantic HTML structure first
-- Apply styles using project conventions (SCSS/Tailwind/CSS)
+- Apply styles using project conventions (Tailwind, see `.claude/rules/tailwind.md`)
 - Add micro-interactions: hover states, transitions, focus styles
 - Ensure keyboard accessibility throughout
 

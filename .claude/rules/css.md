@@ -1,41 +1,32 @@
 # CSS — Project Conventions
 
-## Custom Properties
+Applies to `src/styles/*.css` and the rare `<style>` blocks. Tailwind rules come first (`tailwind.md`).
 
-- Define design tokens in :root
-- Use semantic naming: --color-primary, --space-md
-- Scope overrides to components: .c-card { --card-bg: ... }
+## Custom properties
+
+- Values come from `tailwind.config.mjs` via `theme()` — never a hand-written hex or size
+- Semantic names: `--color-muted`, `--z-modal`
 
 ## Selectors
 
-- Class-based selectors only — no IDs for styling
-- Flat selectors preferred: .c-card-title over .c-card .title
-- :where() for zero-specificity resets
-- :is() for grouping related selectors
+- Class-based only — no ids, no element selectors in components (base reset excepted)
+- Flat `c-` classes, `:where()` for zero-specificity resets
+- No `!important` (the reduced-motion reset is the only exception)
 
-## Layout
+## Layout & units
 
-- Flexbox for 1D layouts, Grid for 2D layouts
-- Logical properties: margin-inline, padding-block
-- clamp() for fluid values (font-size, spacing)
-- Container queries for component-level responsive
+- Flexbox for 1D, Grid for 2D
+- Logical properties: `margin-inline`, `padding-block`
+- `rem` for sizes (1rem = 10px), `px` only for borders/shadows, unitless line-height
+- `clamp()` for fluid type, mobile-first `min-width` queries
 
-## Units
+## Motion
 
-- rem for font-size, padding, margin
-- px only for borders and shadows
-- Unitless line-height
-- Percentage/viewport units for layout dimensions
-
-## Media Queries
-
-- Mobile-first with min-width
-- Co-located with the component rules
-- Use prefers-reduced-motion, prefers-color-scheme
+- Animate `transform` and `opacity` only; durations ≤ 300ms for UI feedback
+- Every animation degrades with `prefers-reduced-motion: reduce`
+- Page transitions: native View Transitions (`@view-transition`)
+- No animation library installed yet — choose one explicitly before adding (Motion recommended)
 
 ## Avoid
 
-- No !important
-- No element selectors in components (div, span)
-- No inline styles in HTML
-- No vendor prefixes (use Autoprefixer)
+- Inline styles, vendor prefixes (Autoprefixer handles them)

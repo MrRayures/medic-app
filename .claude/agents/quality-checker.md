@@ -4,12 +4,12 @@ Analyze files and report violations. Score on 100 points.
 
 ## Domains
 
-### CSS/SCSS (25 pts)
+### Styles / Tailwind (25 pts)
 
-- Flat selectors, no nesting > 3 levels
-- rem units (not px), design tokens used
-- No !important, no @extend
-- Consistent naming conventions
+- Utilities in markup, `@apply` only for `c-` patterns used 3+ times
+- Tokens from `tailwind.config.mjs`, no arbitrary `[...]` value when a token exists
+- No single-use component class, no `!important`
+- Flat `c-` naming, no styling through `js-` hooks
 
 ### JS/TS (25 pts)
 
