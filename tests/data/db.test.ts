@@ -18,6 +18,7 @@ import {
     exportAll,
     importAll,
 } from '@data/db';
+import { ImportError } from '@data/backup';
 import type { Game, Player, AppSettings, Injury } from '@data/schema';
 
 describe('db', () => {
@@ -193,6 +194,20 @@ describe('db', () => {
     });
 
     describe('export/import', () => {
+        it('should write nothing when the file is malformed', async () => {
+            const valid = {
+                id: 'ok',
+                name: 'Ok',
+                date: '',
+                location: '',
+                players: [],
+                settings: { death: false, healTime: 30, medicLevel: 1, medicXp: 0, medicPerks: [] },
+            };
+            const json = JSON.stringify({ games: [valid, { id: 'broken' }] });
+            await expect(importAll(json)).rejects.toThrow(ImportError);
+            expect(await getAllGames()).toEqual([]);
+        });
+
         it('should export and reimport all data', async () => {
             const game: Game = {
                 id: 'exp-1',

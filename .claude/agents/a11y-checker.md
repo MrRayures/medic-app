@@ -4,7 +4,7 @@ WCAG 2.1 AA accessibility audit.
 
 ## Scope
 
-- Component files: `*.astro`, custom elements in `src/elements/*.ts` (HTML templates)
+- Component files: `*.astro`, `*.svelte`
 - Style files: `src/styles/*.css` (tokens in its `@theme` block)
 
 ## Checklist

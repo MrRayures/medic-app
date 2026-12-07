@@ -20,24 +20,17 @@ Tailwind CSS 4 (`@tailwindcss/vite`) is the styling system. No SCSS: global styl
 
 ## Utility-first
 
-- Utilities directly in the markup: `.astro` templates and HTML strings in `src/elements/*.ts`
+- Utilities directly in the markup of `.astro` and `.svelte` files
 - States with variants: `hover:`, `focus-visible:`, `disabled:`, `backdrop:`, `landscape:`
 - Responsive: mobile-first `sm: md: lg:`, grouped per element
 - Long class lists: order layout → box → typography → color → state
 
-## Component classes (`@apply`) — legacy
+## Reuse
 
-- Reusable UI is now a **Svelte component** (see `svelte.md`); the `c-*` classes below only
-  remain for screens not yet migrated and are deleted at the end of the migration
-
-- Only for patterns used **3+ times** (buttons, inputs, labels, badges, dialogs, cards…)
-- Declared in `src/styles/global.css` inside `@layer components`, with the `c-` prefix
-- Flat naming: `.c-btn`, `.c-btn--primary`, `.c-field-label` — never `.c-btn .icon`
-- A component class must not be mixed with a utility that overrides one of its properties
-- Single-use classes are not allowed — write the utilities in the markup instead
-- Modifiers (`.c-btn--ghost`, `.c-field--checkbox`) belong to their component and may be used once
-- Repeated markup in a template → render it from an array with `map()`, not a new class
-- Classes used as JS hooks use `js-` prefix or a `data-` attribute, never a styling class
+- A repeated UI pattern becomes a **Svelte component** (see `svelte.md`), never an `@apply`
+  class: `global.css` only holds tokens and base styles
+- Variants are typed maps of utility strings inside the component (`Record<Variant, string>`)
+- Repeated markup in a template → render it from an array (`{#each}` / `map()`)
 
 ## Scoped styles
 

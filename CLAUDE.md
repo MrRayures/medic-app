@@ -12,13 +12,13 @@ IndexedDB (`idb`) · `@vite-pwa/astro` · Vitest · ESLint · Prettier · npm (N
 
 ```
 src/
-├── components/   # ui/ (Svelte primitives), game/ (Svelte), layout/ (Astro)
-├── elements/     # Legacy custom elements (being migrated to Svelte)
-├── lib/          # Pure game logic
+├── components/   # ui/ (Svelte primitives), game/, options/, treatment/ (Svelte screens),
+│                 # layout/ (Astro)
+├── lib/          # Pure logic (game rules, formatting, speech), unit tested
 ├── styleguide/   # Dev-only /styleguide page
 ├── data/         # IndexedDB layer, schema, defaults
 ├── layouts/      # BaseLayout, AppLayout
-├── pages/        # File-based routing (/game/* via hash router)
+├── pages/        # One prerendered page per screen (/game/*, state in IndexedDB + query)
 └── styles/       # global.css (Tailwind layers)
 tests/            # Vitest, mirrors src/
 ```
@@ -38,7 +38,6 @@ tests/            # Vitest, mirrors src/
 | Tests & verification             | `testing.md`                              |
 | Tailwind / CSS                   | `tailwind.md`, `css.md`                   |
 | Svelte components, styleguide    | `svelte.md`                               |
-| Custom elements (legacy)         | `elements.md`                             |
 | IndexedDB, PWA, offline          | `pwa-data.md`                             |
 | Astro, HTML, a11y                | `astro.md`, `html.md`, `a11y.md`          |
 | TypeScript / JavaScript          | `typescript.md`, `javascript.md`          |

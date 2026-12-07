@@ -13,7 +13,6 @@ export default defineConfig({
         alias: {
             '@data': '/src/data',
             '@lib': '/src/lib',
-            '@elements': '/src/elements',
             '@components': '/src/components',
             '@layouts': '/src/layouts',
             '@styles': '/src/styles',
