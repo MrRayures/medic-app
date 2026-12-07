@@ -5,15 +5,17 @@ Detailed conventions live in `.claude/rules/` — this file only sets how to wor
 
 ## Stack
 
-Astro 7 (static) · TypeScript strict · vanilla custom elements · Tailwind CSS 4 ·
+Astro 7 (static) · TypeScript strict · Svelte 5 · Tailwind CSS 4 ·
 IndexedDB (`idb`) · `@vite-pwa/astro` · Vitest · ESLint · Prettier · npm (Node 22.23+, Volta)
 
 ## Map
 
 ```
 src/
-├── components/   # Static Astro components
-├── elements/     # Custom elements (all client interactivity)
+├── components/   # ui/ (Svelte primitives), game/ (Svelte), layout/ (Astro)
+├── elements/     # Legacy custom elements (being migrated to Svelte)
+├── lib/          # Pure game logic
+├── styleguide/   # Dev-only /styleguide page
 ├── data/         # IndexedDB layer, schema, defaults
 ├── layouts/      # BaseLayout, AppLayout
 ├── pages/        # File-based routing (/game/* via hash router)
@@ -35,7 +37,8 @@ tests/            # Vitest, mirrors src/
 | Git workflow, identity, releases | `git.md`                                  |
 | Tests & verification             | `testing.md`                              |
 | Tailwind / CSS                   | `tailwind.md`, `css.md`                   |
-| Custom elements                  | `elements.md`                             |
+| Svelte components, styleguide    | `svelte.md`                               |
+| Custom elements (legacy)         | `elements.md`                             |
 | IndexedDB, PWA, offline          | `pwa-data.md`                             |
 | Astro, HTML, a11y                | `astro.md`, `html.md`, `a11y.md`          |
 | TypeScript / JavaScript          | `typescript.md`, `javascript.md`          |
