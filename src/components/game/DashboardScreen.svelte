@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { navigate } from 'astro:transitions/client';
     import { getCurrentGame, saveGame } from '@data/db';
     import type { Game } from '@data/schema';
     import { startPatient } from '@lib/game/patients';
@@ -18,7 +19,7 @@
     async function treatPlayer(): Promise<void> {
         if (!game) return;
         await saveGame(startPatient($state.snapshot(game)).game);
-        window.location.href = '/game/flow/#injury/localisation';
+        await navigate('/game/localisation');
     }
 </script>
 

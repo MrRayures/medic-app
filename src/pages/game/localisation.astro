@@ -1,0 +1,10 @@
+---
+import GameLayout from '../../layouts/GameLayout.astro';
+import LocalisationScreen from '../../components/treatment/LocalisationScreen.svelte';
+import { PageTitle } from '../../components/ui';
+---
+
+<GameLayout title="Localisation">
+    <PageTitle>Localisation de la blessure</PageTitle>
+    <LocalisationScreen client:load />
+</GameLayout>
