@@ -1,0 +1,36 @@
+# Medic App — Apache config for OVH shared hosting (copied to dist/ by the build)
+
+AddType application/manifest+json .webmanifest
+
+# --- HTTPS ----------------------------------------------------------------------
+# The service worker (offline mode) only runs over HTTPS. Uncomment once the SSL
+# certificate is active on the domain, or every request will fail.
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} !=on
+#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+<IfModule mod_headers.c>
+    # --- Cache ------------------------------------------------------------------
+    # Pages and the service worker are revalidated on every load, so a new build
+    # reaches the phones on the next visit (registerType: 'autoUpdate')
+    <FilesMatch "\.(html|webmanifest)$|^(sw|registerSW)\.js$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+
+    # Hashed build assets never change
+    <If "%{REQUEST_URI} =~ m#^/_astro/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+
+    # --- Security ---------------------------------------------------------------
+    # 'unsafe-inline' scripts: Astro inlines its island loader, and the hash-based
+    # CSP of Astro does not support <ClientRouter />
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+</IfModule>
