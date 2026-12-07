@@ -14,6 +14,7 @@ import {
 import { iconNames } from '../components/ui/Icon.svelte';
 import DialogDemo from './DialogDemo.svelte';
 import FormDemo from './FormDemo.svelte';
+import ScreensDemo from './ScreensDemo.svelte';
 
 const colors = ['primary', 'secondary', 'bg', 'surface', 'muted', 'danger', 'success'];
 const swatch: Record<string, string> = {
@@ -159,6 +160,11 @@ const sectionClass = 'flex flex-col gap-16 border-t border-surface pt-32';
         <section class={sectionClass}>
             <SectionTitle>Dialog (interactif)</SectionTitle>
             <DialogDemo client:load />
+        </section>
+
+        <section class={sectionClass}>
+            <SectionTitle>Écrans hors partie (interactif)</SectionTitle>
+            <ScreensDemo client:load />
         </section>
 
         <section class={sectionClass}>
