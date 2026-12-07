@@ -11,7 +11,7 @@ export interface NewGameInput {
 const DEFAULT_HEAL_TIME = 30;
 const MIN_HEAL_TIME = 5;
 
-function normalizeHealTime(value: number): number {
+export function normalizeHealTime(value: number): number {
     if (!Number.isFinite(value) || value <= 0) return DEFAULT_HEAL_TIME;
     return Math.max(MIN_HEAL_TIME, Math.round(value));
 }

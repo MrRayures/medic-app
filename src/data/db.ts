@@ -57,6 +57,12 @@ export async function setCurrentGameId(id: string | null): Promise<void> {
     }
 }
 
+/** The game currently being played, or undefined when none is selected or it was deleted */
+export async function getCurrentGame(): Promise<Game | undefined> {
+    const id = await getCurrentGameId();
+    return id ? getGame(id) : undefined;
+}
+
 export async function getSettings(): Promise<AppSettings> {
     const db = await getDB();
     const settings = await db.get('settings', 'app');
