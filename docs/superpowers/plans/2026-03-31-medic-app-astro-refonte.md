@@ -336,16 +336,17 @@ Create `src/pages/index.astro`:
 ```astro
 ---
 ---
+
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Medic App</title>
-  </head>
-  <body>
-    <h1>Medic App</h1>
-    <p>Setup OK</p>
-  </body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Medic App</title>
+    </head>
+    <body>
+        <h1>Medic App</h1>
+        <p>Setup OK</p>
+    </body>
 </html>
 ```
 
@@ -1260,32 +1261,33 @@ import { ViewTransitions } from 'astro:transitions';
 import '../styles/global.scss';
 
 interface Props {
-  title: string;
-  description?: string;
+    title: string;
+    description?: string;
 }
 
 const { title, description = "Assistant medic pour l'airsoft" } = Astro.props;
 ---
+
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="description" content={description} />
-    <title>{title} — Medic App</title>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="description" content={description} />
+        <title>{title} — Medic App</title>
 
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Medic" />
+        <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="Medic" />
 
-    <ViewTransitions />
-  </head>
-  <body>
-    <slot />
-  </body>
+        <ViewTransitions />
+    </head>
+    <body>
+        <slot />
+    </body>
 </html>
 ```
 
@@ -1299,53 +1301,57 @@ import BaseLayout from './BaseLayout.astro';
 import Icon from '@components/ui/Icon.astro';
 
 interface Props {
-  title: string;
-  description?: string;
-  backHref?: string;
+    title: string;
+    description?: string;
+    backHref?: string;
 }
 
 const { title, description, backHref } = Astro.props;
 ---
+
 <BaseLayout title={title} description={description}>
-  <header class="c-header">
-    <div class="c-header-content flex items-center justify-between px-24 py-16">
-      <a href="/" class="c-header-logo">
-        <img src="/src/assets/images/logo.svg" alt="Medic App" width="45" height="45" />
-      </a>
-      {backHref && (
-        <a href={backHref} class="c-header-back flex items-center gap-8 text-sm opacity-70 hover:opacity-100">
-          <Icon name="arrow-left" size={16} />
-          <span>Retour</span>
-        </a>
-      )}
-      <nav aria-label="Navigation principale">
-        <slot name="nav" />
-      </nav>
-    </div>
-  </header>
-  <main class="c-content px-24 py-16">
-    <slot />
-  </main>
+    <header class="c-header">
+        <div class="c-header-content flex items-center justify-between px-24 py-16">
+            <a href="/" class="c-header-logo">
+                <img src="/src/assets/images/logo.svg" alt="Medic App" width="45" height="45" />
+            </a>
+            {backHref && (
+                <a
+                    href={backHref}
+                    class="c-header-back flex items-center gap-8 text-sm opacity-70 hover:opacity-100"
+                >
+                    <Icon name="arrow-left" size={16} />
+                    <span>Retour</span>
+                </a>
+            )}
+            <nav aria-label="Navigation principale">
+                <slot name="nav" />
+            </nav>
+        </div>
+    </header>
+    <main class="c-content px-24 py-16">
+        <slot />
+    </main>
 </BaseLayout>
 
 <style lang="scss">
-  .c-header {
-    position: sticky;
-    top: 0;
-    z-index: var(--z-sticky);
-    background: var(--color-bg);
-    border-block-end: 1px solid var(--color-surface);
-  }
+    .c-header {
+        position: sticky;
+        top: 0;
+        z-index: var(--z-sticky);
+        background: var(--color-bg);
+        border-block-end: 1px solid var(--color-surface);
+    }
 
-  .c-header-logo img {
-    display: block;
-  }
+    .c-header-logo img {
+        display: block;
+    }
 
-  .c-content {
-    max-width: 48rem;
-    margin-inline: auto;
-    padding-block-end: 6.4rem;
-  }
+    .c-content {
+        max-width: 48rem;
+        margin-inline: auto;
+        padding-block-end: 6.4rem;
+    }
 </style>
 ```
 
@@ -1356,29 +1362,30 @@ Create `src/components/ui/Icon.astro`:
 ```astro
 ---
 interface Props {
-  name: string;
-  size?: number;
-  class?: string;
+    name: string;
+    size?: number;
+    class?: string;
 }
 
 const { name, size = 24, class: className = '' } = Astro.props;
 const href = `/src/assets/icons/${name}.svg`;
 ---
+
 <img
-  src={href}
-  alt=""
-  width={size}
-  height={size}
-  class:list={['c-icon', className]}
-  loading="lazy"
-  decoding="async"
+    src={href}
+    alt=""
+    width={size}
+    height={size}
+    class:list={['c-icon', className]}
+    loading="lazy"
+    decoding="async"
 />
 
 <style>
-  .c-icon {
-    display: inline-block;
-    flex-shrink: 0;
-  }
+    .c-icon {
+        display: inline-block;
+        flex-shrink: 0;
+    }
 </style>
 ```
 
@@ -1389,38 +1396,41 @@ Create `src/components/ui/Loader.astro`:
 ```astro
 ---
 ---
+
 <div class="c-loader" id="loader" hidden>
-  <div class="c-loader-spinner"></div>
-  <span>Chargement...</span>
+    <div class="c-loader-spinner"></div>
+    <span>Chargement...</span>
 </div>
 
 <style lang="scss">
-  .c-loader {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-overlay);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.6rem;
-    background: var(--color-bg);
-    color: var(--color-muted);
-    font-size: 1.4rem;
-  }
+    .c-loader {
+        position: fixed;
+        inset: 0;
+        z-index: var(--z-overlay);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.6rem;
+        background: var(--color-bg);
+        color: var(--color-muted);
+        font-size: 1.4rem;
+    }
 
-  .c-loader-spinner {
-    width: 3.2rem;
-    height: 3.2rem;
-    border: 2px solid var(--color-surface);
-    border-top-color: var(--color-secondary);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
+    .c-loader-spinner {
+        width: 3.2rem;
+        height: 3.2rem;
+        border: 2px solid var(--color-surface);
+        border-top-color: var(--color-secondary);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
 
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
 </style>
 ```
 
@@ -1432,9 +1442,10 @@ Replace `src/pages/index.astro`:
 ---
 import AppLayout from '@layouts/AppLayout.astro';
 ---
+
 <AppLayout title="Accueil">
-  <h1 class="text-xl font-bold mb-32">Medic App</h1>
-  <p class="text-muted">Setup OK — layouts working</p>
+    <h1 class="text-xl font-bold mb-32">Medic App</h1>
+    <p class="text-muted">Setup OK — layouts working</p>
 </AppLayout>
 ```
 
@@ -1470,98 +1481,101 @@ Replace `src/pages/index.astro`:
 import AppLayout from '@layouts/AppLayout.astro';
 import Icon from '@components/ui/Icon.astro';
 ---
-<AppLayout title="Accueil">
-  <div class="c-home">
-    <h1 class="c-home-title">
-      <img src="/src/assets/images/logo.svg" alt="" width="64" height="64" />
-      Medic App
-    </h1>
-    <p class="c-home-subtitle">Assistant medic pour l'airsoft</p>
 
-    <nav class="c-home-menu" aria-label="Menu principal">
-      <ul class="c-home-menu-list">
-        <li>
-          <a href="/game/new" class="c-tile c-tile--primary">
-            <Icon name="file-plus" size={32} />
-            <span>Nouvelle partie</span>
-          </a>
-        </li>
-        <li>
-          <a href="/game/load" class="c-tile">
-            <Icon name="upload" size={32} />
-            <span>Charger une partie</span>
-          </a>
-        </li>
-        <li>
-          <a href="/options" class="c-tile">
-            <Icon name="settings" size={32} />
-            <span>Options</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-  </div>
+<AppLayout title="Accueil">
+    <div class="c-home">
+        <h1 class="c-home-title">
+            <img src="/src/assets/images/logo.svg" alt="" width="64" height="64" />
+            Medic App
+        </h1>
+        <p class="c-home-subtitle">Assistant medic pour l'airsoft</p>
+
+        <nav class="c-home-menu" aria-label="Menu principal">
+            <ul class="c-home-menu-list">
+                <li>
+                    <a href="/game/new" class="c-tile c-tile--primary">
+                        <Icon name="file-plus" size={32} />
+                        <span>Nouvelle partie</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/game/load" class="c-tile">
+                        <Icon name="upload" size={32} />
+                        <span>Charger une partie</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/options" class="c-tile">
+                        <Icon name="settings" size={32} />
+                        <span>Options</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
 </AppLayout>
 
 <style lang="scss">
-  .c-home {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2.4rem;
-    padding-block-start: 4.8rem;
-    text-align: center;
-  }
-
-  .c-home-title {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-    font-size: clamp(2.4rem, 4vw, 3.2rem);
-  }
-
-  .c-home-subtitle {
-    color: var(--color-muted);
-    font-size: 1.4rem;
-  }
-
-  .c-home-menu {
-    width: 100%;
-    max-width: 36rem;
-    margin-block-start: 2.4rem;
-  }
-
-  .c-home-menu-list {
-    display: grid;
-    gap: 1.6rem;
-  }
-
-  .c-tile {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-    padding: 2rem 2.4rem;
-    border: 1px solid var(--color-surface);
-    border-radius: 0.8rem;
-    text-decoration: none;
-    font-size: 1.6rem;
-    font-weight: 500;
-    transition: background 150ms ease, border-color 150ms ease;
-
-    &:hover {
-      background: var(--color-surface);
-      border-color: var(--color-secondary);
+    .c-home {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2.4rem;
+        padding-block-start: 4.8rem;
+        text-align: center;
     }
-  }
 
-  .c-tile--primary {
-    background: var(--color-surface);
-    border-color: var(--color-secondary);
-
-    &:hover {
-      background: color-mix(in srgb, var(--color-secondary) 15%, transparent);
+    .c-home-title {
+        display: flex;
+        align-items: center;
+        gap: 1.6rem;
+        font-size: clamp(2.4rem, 4vw, 3.2rem);
     }
-  }
+
+    .c-home-subtitle {
+        color: var(--color-muted);
+        font-size: 1.4rem;
+    }
+
+    .c-home-menu {
+        width: 100%;
+        max-width: 36rem;
+        margin-block-start: 2.4rem;
+    }
+
+    .c-home-menu-list {
+        display: grid;
+        gap: 1.6rem;
+    }
+
+    .c-tile {
+        display: flex;
+        align-items: center;
+        gap: 1.6rem;
+        padding: 2rem 2.4rem;
+        border: 1px solid var(--color-surface);
+        border-radius: 0.8rem;
+        text-decoration: none;
+        font-size: 1.6rem;
+        font-weight: 500;
+        transition:
+            background 150ms ease,
+            border-color 150ms ease;
+
+        &:hover {
+            background: var(--color-surface);
+            border-color: var(--color-secondary);
+        }
+    }
+
+    .c-tile--primary {
+        background: var(--color-surface);
+        border-color: var(--color-secondary);
+
+        &:hover {
+            background: color-mix(in srgb, var(--color-secondary) 15%, transparent);
+        }
+    }
 </style>
 ```
 
@@ -1759,13 +1773,14 @@ Create `src/pages/game/new.astro`:
 ---
 import AppLayout from '@layouts/AppLayout.astro';
 ---
+
 <AppLayout title="Nouvelle partie" backHref="/">
-  <h1 class="text-lg font-bold mb-24">Nouvelle partie</h1>
-  <game-form></game-form>
+    <h1 class="text-lg font-bold mb-24">Nouvelle partie</h1>
+    <game-form></game-form>
 </AppLayout>
 
 <script>
-  import '../../elements/game-form';
+    import '../../elements/game-form';
 </script>
 ```
 
@@ -1777,13 +1792,14 @@ Create `src/pages/game/load.astro`:
 ---
 import AppLayout from '@layouts/AppLayout.astro';
 ---
+
 <AppLayout title="Charger une partie" backHref="/">
-  <h1 class="text-lg font-bold mb-24">Parties sauvegardees</h1>
-  <game-list></game-list>
+    <h1 class="text-lg font-bold mb-24">Parties sauvegardees</h1>
+    <game-list></game-list>
 </AppLayout>
 
 <script>
-  import '../../elements/game-list';
+    import '../../elements/game-list';
 </script>
 ```
 
@@ -1963,96 +1979,101 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Icon from '@components/ui/Icon.astro';
 
 export function getStaticPaths() {
-  return [{ params: { id: undefined } }];
+    return [{ params: { id: undefined } }];
 }
 ---
+
 <BaseLayout title="Partie en cours">
-  <header class="c-game-header">
-    <div class="c-game-header-content">
-      <a href="/" class="c-game-header-logo">
-        <img src="/src/assets/images/logo.svg" alt="Medic App" width="36" height="36" />
-      </a>
-      <nav class="c-game-nav" aria-label="Navigation partie">
-        <a href="#dashboard" class="c-game-nav-link" data-nav="dashboard">
-          <Icon name="shield-plus" size={20} />
-          <span>Soins</span>
-        </a>
-        <a href="#stats" class="c-game-nav-link" data-nav="stats">
-          <Icon name="chart-pie" size={20} />
-          <span>Stats</span>
-        </a>
-        <a href="#options" class="c-game-nav-link" data-nav="options">
-          <Icon name="settings" size={20} />
-          <span>Options</span>
-        </a>
-      </nav>
-    </div>
-  </header>
+    <header class="c-game-header">
+        <div class="c-game-header-content">
+            <a href="/" class="c-game-header-logo">
+                <img src="/src/assets/images/logo.svg" alt="Medic App" width="36" height="36" />
+            </a>
+            <nav class="c-game-nav" aria-label="Navigation partie">
+                <a href="#dashboard" class="c-game-nav-link" data-nav="dashboard">
+                    <Icon name="shield-plus" size={20} />
+                    <span>Soins</span>
+                </a>
+                <a href="#stats" class="c-game-nav-link" data-nav="stats">
+                    <Icon name="chart-pie" size={20} />
+                    <span>Stats</span>
+                </a>
+                <a href="#options" class="c-game-nav-link" data-nav="options">
+                    <Icon name="settings" size={20} />
+                    <span>Options</span>
+                </a>
+            </nav>
+        </div>
+    </header>
 
-  <main class="c-game-main">
-    <game-router></game-router>
-  </main>
+    <main class="c-game-main">
+        <game-router></game-router>
+    </main>
 
-  <footer class="c-game-footer">
-    <a href="/" class="c-btn c-btn--ghost c-btn--sm">Quitter la partie</a>
-  </footer>
+    <footer class="c-game-footer">
+        <a href="/" class="c-btn c-btn--ghost c-btn--sm">
+            Quitter la partie
+        </a>
+    </footer>
 </BaseLayout>
 
 <script>
-  import '../../elements/game-router';
+    import '../../elements/game-router';
 </script>
 
 <style lang="scss">
-  .c-game-header {
-    position: sticky;
-    top: 0;
-    z-index: var(--z-sticky);
-    background: var(--color-bg);
-    border-block-end: 1px solid var(--color-surface);
-  }
-
-  .c-game-header-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.2rem 2.4rem;
-  }
-
-  .c-game-nav {
-    display: flex;
-    gap: 0.8rem;
-  }
-
-  .c-game-nav-link {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 1.2rem;
-    border-radius: 0.4rem;
-    font-size: 1.2rem;
-    text-decoration: none;
-    opacity: 0.7;
-    transition: opacity 150ms ease, background 150ms ease;
-
-    &:hover {
-      opacity: 1;
-      background: var(--color-surface);
+    .c-game-header {
+        position: sticky;
+        top: 0;
+        z-index: var(--z-sticky);
+        background: var(--color-bg);
+        border-block-end: 1px solid var(--color-surface);
     }
-  }
 
-  .c-game-main {
-    max-width: 48rem;
-    margin-inline: auto;
-    padding: 2.4rem;
-    min-height: calc(100dvh - 12rem);
-  }
+    .c-game-header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 2.4rem;
+    }
 
-  .c-game-footer {
-    display: flex;
-    justify-content: center;
-    padding: 1.6rem;
-    border-block-start: 1px solid var(--color-surface);
-  }
+    .c-game-nav {
+        display: flex;
+        gap: 0.8rem;
+    }
+
+    .c-game-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.6rem 1.2rem;
+        border-radius: 0.4rem;
+        font-size: 1.2rem;
+        text-decoration: none;
+        opacity: 0.7;
+        transition:
+            opacity 150ms ease,
+            background 150ms ease;
+
+        &:hover {
+            opacity: 1;
+            background: var(--color-surface);
+        }
+    }
+
+    .c-game-main {
+        max-width: 48rem;
+        margin-inline: auto;
+        padding: 2.4rem;
+        min-height: calc(100dvh - 12rem);
+    }
+
+    .c-game-footer {
+        display: flex;
+        justify-content: center;
+        padding: 1.6rem;
+        border-block-start: 1px solid var(--color-surface);
+    }
 </style>
 ```
 
@@ -3207,13 +3228,14 @@ Create `src/pages/options.astro`:
 ---
 import AppLayout from '@layouts/AppLayout.astro';
 ---
+
 <AppLayout title="Options" backHref="/">
-  <h1 class="text-lg font-bold mb-24">Options</h1>
-  <injury-editor></injury-editor>
+    <h1 class="text-lg font-bold mb-24">Options</h1>
+    <injury-editor></injury-editor>
 </AppLayout>
 
 <script>
-  import '../elements/injury-editor';
+    import '../elements/injury-editor';
 </script>
 ```
 
