@@ -38,7 +38,12 @@ describe('computeStats', () => {
     it('should count treated patients only', () => {
         const stats = computeStats(
             [
-                patient({ localisation: 'torso', injury: 'bleeding', dead: true, protection: true }),
+                patient({
+                    localisation: 'torso',
+                    injury: 'bleeding',
+                    dead: true,
+                    protection: true,
+                }),
                 patient({ localisation: 'torso' }),
                 patient({}),
                 patient({ treated: false, localisation: 'head' }),

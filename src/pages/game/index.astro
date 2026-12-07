@@ -1,0 +1,8 @@
+---
+import GameLayout from '../../layouts/GameLayout.astro';
+import DashboardScreen from '../../components/game/DashboardScreen.svelte';
+---
+
+<GameLayout title="Partie en cours" current="dashboard">
+    <DashboardScreen client:load />
+</GameLayout>

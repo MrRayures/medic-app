@@ -1,0 +1,10 @@
+---
+import GameLayout from '../../layouts/GameLayout.astro';
+import GameOptionsScreen from '../../components/game/GameOptionsScreen.svelte';
+import { PageTitle } from '../../components/ui';
+---
+
+<GameLayout title="Options de la partie" current="options">
+    <PageTitle>Options de la partie</PageTitle>
+    <GameOptionsScreen client:load />
+</GameLayout>
