@@ -21,7 +21,9 @@ The app is used in the field, often without network: everything must work offlin
 
 - `registerType: 'autoUpdate'` — a new build replaces the old one on next load
 - Precache glob covers html, js, css, svg, png, woff2 — any new asset type must be added
-- New routes under `/game/` rely on `navigateFallback`; others must be prerendered
+- Every page is prerendered and precached; `ignoreURLParametersMatching: [/.*/]` serves the
+  precached page whatever its query, `experimental.directoryAndTrailingSlashHandler` covers
+  `/page` and `/page/`
 - Test offline only on the build: `npm run build && npm run preview`, then DevTools → offline
 
 ## Performance on device

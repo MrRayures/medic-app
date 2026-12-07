@@ -26,7 +26,8 @@
 ## What to test
 
 - Always: `src/data/` (db, merges, import/export, migrations), pure utilities, game logic
-- Custom elements: rendering logic extracted into pure functions is tested; DOM wiring is checked manually
+- Svelte components: logic extracted into `src/lib/` is tested; rendering is checked in the
+  styleguide and by hand
 - Never: CSS, framework internals, implementation details
 
 ## Async

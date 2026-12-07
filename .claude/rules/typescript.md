@@ -26,7 +26,7 @@
 
 ## Files & naming
 
-- PascalCase for Astro components, kebab-case for custom element files, camelCase for utils
+- PascalCase for Astro and Svelte components, camelCase for utils
 - Co-locate related code; barrel `index.ts` only for public APIs
 - Functions ≤ 30 lines — extract helpers beyond that
 - No `console.log` (only `console.warn` / `console.error` with context)

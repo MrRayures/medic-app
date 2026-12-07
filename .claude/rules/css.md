@@ -10,7 +10,7 @@ Applies to `src/styles/*.css` and the rare `<style>` blocks. Tailwind rules come
 ## Selectors
 
 - Class-based only — no ids, no element selectors in components (base reset excepted)
-- Flat `c-` classes, `:where()` for zero-specificity resets
+- `:where()` for zero-specificity resets
 - No `!important` (the reduced-motion reset is the only exception)
 
 ## Layout & units
