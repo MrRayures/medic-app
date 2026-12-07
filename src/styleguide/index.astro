@@ -16,6 +16,7 @@ import DialogDemo from './DialogDemo.svelte';
 import FormDemo from './FormDemo.svelte';
 import ScreensDemo from './ScreensDemo.svelte';
 import GameDemo from './GameDemo.svelte';
+import TreatmentDemo from './TreatmentDemo.svelte';
 
 const colors = ['primary', 'secondary', 'bg', 'surface', 'muted', 'danger', 'success'];
 const swatch: Record<string, string> = {
@@ -171,6 +172,11 @@ const sectionClass = 'flex flex-col gap-16 border-t border-surface pt-32';
         <section class={sectionClass}>
             <SectionTitle>Partie (interactif)</SectionTitle>
             <GameDemo client:load />
+        </section>
+
+        <section class={sectionClass}>
+            <SectionTitle>Parcours de soin (interactif)</SectionTitle>
+            <TreatmentDemo client:load />
         </section>
 
         <section class={sectionClass}>
