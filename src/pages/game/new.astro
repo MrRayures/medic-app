@@ -1,12 +1,10 @@
 ---
 import AppLayout from '../../layouts/AppLayout.astro';
+import GameFormScreen from '../../components/game/GameFormScreen.svelte';
+import { PageTitle } from '../../components/ui';
 ---
 
 <AppLayout title="Nouvelle partie" backHref="/">
-    <h1 class="c-view-title">Nouvelle partie</h1>
-    <game-form></game-form>
+    <PageTitle>Nouvelle partie</PageTitle>
+    <GameFormScreen client:load />
 </AppLayout>
-
-<script>
-    import '../../elements/game-form';
-</script>

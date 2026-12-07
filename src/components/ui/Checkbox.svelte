@@ -9,7 +9,7 @@
     let { id, checked = $bindable(false), label, hint }: Props = $props();
 </script>
 
-<div class="flex flex-wrap items-center gap-12">
+<div class="flex flex-wrap items-center gap-x-12">
     <input
         {id}
         type="checkbox"
