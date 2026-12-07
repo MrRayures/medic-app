@@ -1,0 +1,10 @@
+---
+import GameLayout from '../../layouts/GameLayout.astro';
+import DiagnosticScreen from '../../components/treatment/DiagnosticScreen.svelte';
+import { PageTitle } from '../../components/ui';
+---
+
+<GameLayout title="Diagnostic">
+    <PageTitle>Diagnostic</PageTitle>
+    <DiagnosticScreen client:load />
+</GameLayout>

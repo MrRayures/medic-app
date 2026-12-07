@@ -45,11 +45,12 @@ export default defineConfig({
             },
             generateSW: {
                 globPatterns: ['**/*.{html,js,css,svg,png,woff2}'],
-                navigateFallback: '/game/index.html',
-                navigateFallbackAllowlist: [/^\/game\/.+/],
+                // Treatment pages carry their state in the query (?injury=…): match the
+                // precached page whatever the parameters
+                ignoreURLParametersMatching: [/.*/],
             },
             // Precache pages under both /game/stats and /game/stats/ (directory build format);
-            // without it /game/index.html is missing and the service worker fails to start
+            // the plugin alone keeps only the slashless form
             experimental: { directoryAndTrailingSlashHandler: true },
         }),
     ],

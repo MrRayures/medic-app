@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { navigate } from 'astro:transitions/client';
     import { deleteGame, getAllGames, setCurrentGameId } from '@data/db';
     import type { Game } from '@data/schema';
     import GameList from './GameList.svelte';
@@ -11,7 +12,7 @@
 
     async function load(id: string): Promise<void> {
         await setCurrentGameId(id);
-        window.location.href = '/game/';
+        await navigate('/game/');
     }
 
     async function remove(id: string): Promise<void> {

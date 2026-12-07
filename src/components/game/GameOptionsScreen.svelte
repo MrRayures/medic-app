@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { navigate } from 'astro:transitions/client';
     import { getCurrentGame, saveGame } from '@data/db';
     import type { Game } from '@data/schema';
     import { normalizeHealTime } from '@lib/game/createGame';
@@ -25,7 +26,7 @@
                 death: input.death,
             },
         });
-        window.location.href = '/game/';
+        await navigate('/game/');
     }
 </script>
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { navigate } from 'astro:transitions/client';
     import { getSettings, saveGame, setCurrentGameId } from '@data/db';
     import type { AppSettings } from '@data/schema';
     import { createGame } from '@lib/game/createGame';
@@ -15,7 +16,7 @@
         const game = createGame(input);
         await saveGame(game);
         await setCurrentGameId(game.id);
-        window.location.href = '/game/';
+        await navigate('/game/');
     }
 </script>
 
