@@ -1,47 +1,49 @@
 ---
 import AppLayout from '../layouts/AppLayout.astro';
-import Icon from '../components/ui/Icon.astro';
+import Icon from '../components/ui/Icon.svelte';
+import logo from '../assets/images/logo.svg';
 
 interface MenuItem {
-  href: string;
-  icon: string;
-  label: string;
-  primary?: boolean;
+    href: string;
+    icon: string;
+    label: string;
+    primary?: boolean;
 }
 
 const menu: MenuItem[] = [
-  { href: '/game/new', icon: 'file-plus', label: 'Nouvelle partie', primary: true },
-  { href: '/game/load', icon: 'upload', label: 'Charger une partie' },
-  { href: '/options', icon: 'settings', label: 'Options' },
+    { href: '/game/new', icon: 'file-plus', label: 'Nouvelle partie', primary: true },
+    { href: '/game/load', icon: 'upload', label: 'Charger une partie' },
+    { href: '/options', icon: 'settings', label: 'Options' },
 ];
 ---
-<AppLayout title="Accueil">
-  <div class="flex flex-col items-center gap-24 pt-48 text-center">
-    <h1 class="flex items-center gap-16 text-xl">
-      <img src="/src/assets/images/logo.svg" alt="" width="64" height="64" />
-      Medic App
-    </h1>
-    <p class="text-sm text-muted">Assistant médic pour l'airsoft</p>
 
-    <nav class="mt-24 w-full max-w-[36rem]" aria-label="Menu principal">
-      <ul class="grid gap-16">
-        {menu.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class:list={[
-                'flex items-center gap-16 rounded-lg border px-24 py-20 text-base font-medium no-underline transition-colors duration-150',
-                item.primary
-                  ? 'border-secondary bg-surface hover:bg-secondary/15'
-                  : 'border-surface hover:border-secondary hover:bg-surface',
-              ]}
-            >
-              <Icon name={item.icon} size={32} />
-              <span>{item.label}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </div>
+<AppLayout title="Accueil">
+    <div class="flex flex-col items-center gap-24 pt-48 text-center">
+        <h1 class="flex items-center gap-16 text-xl">
+            <img src={logo.src} alt="" width="64" height="64" />
+            Medic App
+        </h1>
+        <p class="text-sm text-muted">Assistant médic pour l'airsoft</p>
+
+        <nav class="mt-24 w-full max-w-[36rem]" aria-label="Menu principal">
+            <ul class="grid gap-16">
+                {menu.map((item) => (
+                    <li>
+                        <a
+                            href={item.href}
+                            class:list={[
+                                'flex items-center gap-16 rounded-lg border px-24 py-20 text-base font-medium no-underline transition-colors duration-150',
+                                item.primary
+                                    ? 'border-secondary bg-surface hover:bg-secondary/15'
+                                    : 'border-surface hover:border-secondary hover:bg-surface',
+                            ]}
+                        >
+                            <Icon name={item.icon} size={32} />
+                            <span>{item.label}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+    </div>
 </AppLayout>

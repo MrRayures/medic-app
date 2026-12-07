@@ -25,7 +25,10 @@ Tailwind CSS 4 (`@tailwindcss/vite`) is the styling system. No SCSS: global styl
 - Responsive: mobile-first `sm: md: lg:`, grouped per element
 - Long class lists: order layout → box → typography → color → state
 
-## Component classes (`@apply`)
+## Component classes (`@apply`) — legacy
+
+- Reusable UI is now a **Svelte component** (see `svelte.md`); the `c-*` classes below only
+  remain for screens not yet migrated and are deleted at the end of the migration
 
 - Only for patterns used **3+ times** (buttons, inputs, labels, badges, dialogs, cards…)
 - Declared in `src/styles/global.css` inside `@layer components`, with the `c-` prefix

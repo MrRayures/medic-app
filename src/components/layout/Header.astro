@@ -1,0 +1,33 @@
+---
+import Icon from '../ui/Icon.svelte';
+import logo from '../../assets/images/logo.svg';
+
+interface Props {
+    /** Shows a "Retour" link to this URL */
+    backHref?: string;
+}
+
+const { backHref } = Astro.props;
+---
+
+<header class="sticky top-0 z-sticky border-b border-surface bg-bg">
+    <div class="mx-auto flex max-w-content items-center justify-between gap-16 px-24 py-12">
+        <a href="/" class="shrink-0" aria-label="Medic App — accueil">
+            <img src={logo.src} alt="" width="36" height="36" />
+        </a>
+        {backHref && (
+            <a
+                href={backHref}
+                class="flex min-h-48 items-center gap-8 text-sm no-underline opacity-70 transition-opacity hover:opacity-100"
+            >
+                <Icon name="arrow-left" size={16} />
+                <span>Retour</span>
+            </a>
+        )}
+        {Astro.slots.has('nav') && (
+            <nav aria-label="Navigation principale">
+                <slot name="nav" />
+            </nav>
+        )}
+    </div>
+</header>

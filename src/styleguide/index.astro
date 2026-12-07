@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import {
+    Badge,
+    Button,
+    Card,
+    EmptyState,
+    Icon,
+    PageTitle,
+    ProgressBar,
+    SectionTitle,
+} from '../components/ui';
+import { iconNames } from '../components/ui/Icon.svelte';
+import DialogDemo from './DialogDemo.svelte';
+import FormDemo from './FormDemo.svelte';
+
+const colors = ['primary', 'secondary', 'bg', 'surface', 'muted', 'danger', 'success'];
+const swatch: Record<string, string> = {
+    primary: 'bg-primary',
+    secondary: 'bg-secondary',
+    bg: 'bg-bg',
+    surface: 'bg-surface',
+    muted: 'bg-muted',
+    danger: 'bg-danger',
+    success: 'bg-success',
+};
+const textSizes = [
+    ['text-xs', 'xs'],
+    ['text-sm', 'sm'],
+    ['text-base', 'base'],
+    ['text-lg', 'lg'],
+    ['text-xl', 'xl'],
+];
+const spacing = [
+    ['w-4', 4],
+    ['w-8', 8],
+    ['w-12', 12],
+    ['w-16', 16],
+    ['w-24', 24],
+    ['w-32', 32],
+    ['w-48', 48],
+    ['w-64', 64],
+];
+const radii = ['rounded-sm', 'rounded-md', 'rounded-lg', 'rounded-xl'];
+const widths = [
+    ['narrow', '28rem'],
+    ['dialog', '32rem'],
+    ['menu', '36rem'],
+    ['content', '48rem'],
+];
+const variants = ['primary', 'secondary', 'danger', 'ghost'] as const;
+const sectionClass = 'flex flex-col gap-16 border-t border-surface pt-32';
+---
+
+<BaseLayout title="Styleguide">
+    <Header backHref="/" />
+    <main class="mx-auto flex max-w-content flex-col gap-32 p-24 pb-64">
+        <PageTitle icon="settings">Styleguide</PageTitle>
+        <p class="text-sm text-muted">
+            Page de dev uniquement (<code>npm run dev</code>). Chaque exemple utilise le vrai
+            composant de
+            <code>src/components/ui</code>.
+        </p>
+
+        <section class={sectionClass}>
+            <SectionTitle>Couleurs</SectionTitle>
+            <ul class="grid grid-cols-2 gap-12 sm:grid-cols-4">
+                {colors.map((name) => (
+                    <li class="flex items-center gap-12">
+                        <span class={`size-40 rounded-md border border-muted ${swatch[name]}`} />
+                        <code class="text-xs">{name}</code>
+                    </li>
+                ))}
+            </ul>
+        </section>
+
+        <section class={sectionClass}>
+            <SectionTitle>Typographie</SectionTitle>
+            {textSizes.map(([cls, name]) => (
+                <p class={cls}>
+                    <code class="text-xs text-muted">{name}</code> Appliquer un garrot sur la
+                    blessure
+                </p>
+            ))}
+        </section>
+
+        <section class={sectionClass}>
+            <SectionTitle>Espacements, rayons, largeurs</SectionTitle>
+            <ul class="flex flex-col gap-8">
+                {spacing.map(([cls, px]) => (
+                    <li class="flex items-center gap-12">
+                        <code class="w-48 text-xs text-muted">{px}</code>
+                        <span class={`h-12 bg-secondary ${cls}`} />
+                    </li>
+                ))}
+            </ul>
+            <div class="flex flex-wrap gap-16">
+                {radii.map((cls) => (
+                    <div
+                        class={`flex size-64 items-center justify-center bg-surface text-xs ${cls}`}
+                    >
+                        {cls.replace('rounded-', '')}
+                    </div>
+                ))}
+            </div>
+            <ul class="flex flex-col gap-4 text-xs text-muted">
+                {widths.map(([name, value]) => (
+                    <li>
+                        <code>max-w-{name}</code> = {value}
+                    </li>
+                ))}
+            </ul>
+        </section>
+
+        <section class={sectionClass}>
+            <SectionTitle>Boutons</SectionTitle>
+            {variants.map((variant) => (
+                <div class="flex flex-wrap items-center gap-12">
+                    <Button {variant}>{variant}</Button>
+                    <Button {variant} size="sm">
+                        {variant} sm
+                    </Button>
+                    <Button {variant} disabled>
+                        désactivé
+                    </Button>
+                </div>
+            ))}
+            <Button variant="primary" size="tile">
+                <Icon name="person-standing" size={32} />
+                <span>Soigner un joueur (tile)</span>
+            </Button>
+            <Button href="/styleguide" variant="secondary">
+                Lien (href)
+            </Button>
+        </section>
+
+        <section class={sectionClass}>
+            <SectionTitle>Badges, cartes, états</SectionTitle>
+            <div class="flex gap-8">
+                <Badge>3 étape(s)</Badge>
+                <Badge tone="danger">Létale</Badge>
+            </div>
+            <Card class="flex items-center justify-between text-sm">
+                <span>Hémorragie massive</span>
+                <Badge>3 étape(s)</Badge>
+            </Card>
+            <EmptyState message="Aucune partie sauvegardée.">
+                <Button href="/game/new">Créer une partie</Button>
+            </EmptyState>
+            <ProgressBar value={0.6} label="Exemple à 60 %" />
+        </section>
+
+        <section class={sectionClass}>
+            <SectionTitle>Formulaires (interactif)</SectionTitle>
+            <FormDemo client:load />
+        </section>
+
+        <section class={sectionClass}>
+            <SectionTitle>Dialog (interactif)</SectionTitle>
+            <DialogDemo client:load />
+        </section>
+
+        <section class={sectionClass}>
+            <SectionTitle>Icônes ({iconNames.length})</SectionTitle>
+            <ul class="grid grid-cols-3 gap-12 sm:grid-cols-5">
+                {iconNames.map((name) => (
+                    <li class="flex flex-col items-center gap-8 rounded-md bg-surface p-12 text-center">
+                        <Icon {name} size={32} />
+                        <code class="text-xs break-all text-muted">{name}</code>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    </main>
+</BaseLayout>

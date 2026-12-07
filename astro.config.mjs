@@ -1,12 +1,32 @@
 import { defineConfig } from 'astro/config';
+import svelte from '@astrojs/svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
+
+/**
+ * Dev-only styleguide at /styleguide: never part of the production build
+ * nor of the PWA precache.
+ * @returns {import('astro').AstroIntegration}
+ */
+function styleguide() {
+    return {
+        name: 'medic-styleguide',
+        hooks: {
+            'astro:config:setup': ({ command, injectRoute }) => {
+                if (command !== 'dev') return;
+                injectRoute({ pattern: '/styleguide', entrypoint: './src/styleguide/index.astro' });
+            },
+        },
+    };
+}
 
 export default defineConfig({
     output: 'static',
     // Astro 7 defaults to 'jsx', which drops whitespace between inline elements
     compressHTML: true,
     integrations: [
+        svelte(),
+        styleguide(),
         AstroPWA({
             registerType: 'autoUpdate',
             manifest: {

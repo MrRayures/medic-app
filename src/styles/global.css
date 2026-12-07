@@ -31,6 +31,9 @@
     --radius-lg: 0.8rem;
     --radius-xl: 1.2rem;
 
+    --container-narrow: 28rem;
+    --container-dialog: 32rem;
+    --container-menu: 36rem;
     --container-content: 48rem;
 }
 
