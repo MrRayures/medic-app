@@ -1,6 +1,7 @@
 import { openDB } from 'idb';
 import type { IDBPDatabase } from 'idb';
 import type { Game, Player, AppSettings, Injury, Localisation, Perk, CustomStore } from './schema';
+import { parseBackup } from './backup';
 import { DEFAULT_INJURIES } from './defaults/injuries';
 import { DEFAULT_LOCALISATIONS } from './defaults/localisations';
 import { DEFAULT_PERKS } from './defaults/perks';
@@ -175,20 +176,13 @@ export async function exportAll(): Promise<string> {
     });
 }
 
+/** Imports a backup made by `exportAll`; a malformed file throws ImportError and writes nothing */
 export async function importAll(json: string): Promise<void> {
-    const data = JSON.parse(json) as {
-        settings?: AppSettings;
-        games?: Game[];
-        customInjuries?: Injury[];
-        customLocalisations?: Localisation[];
-        customPerks?: Perk[];
-    };
+    const data = parseBackup(json);
     const db = await getDB();
     if (data.settings) await db.put('settings', data.settings, 'app');
-    if (data.games) for (const game of data.games) await db.put('games', game);
-    if (data.customInjuries)
-        for (const item of data.customInjuries) await db.put('customInjuries', item);
-    if (data.customLocalisations)
-        for (const item of data.customLocalisations) await db.put('customLocalisations', item);
-    if (data.customPerks) for (const item of data.customPerks) await db.put('customPerks', item);
+    for (const game of data.games ?? []) await db.put('games', game);
+    for (const item of data.customInjuries ?? []) await db.put('customInjuries', item);
+    for (const item of data.customLocalisations ?? []) await db.put('customLocalisations', item);
+    for (const item of data.customPerks ?? []) await db.put('customPerks', item);
 }
