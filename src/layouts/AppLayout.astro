@@ -1,0 +1,32 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  backHref?: string;
+}
+
+const { title, description, backHref } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <header class="sticky top-0 z-sticky border-b border-surface bg-bg">
+    <div class="flex items-center justify-between px-24 py-12">
+      <a href="/">
+        <img src="/src/assets/images/logo.svg" alt="Medic App" width="45" height="45" />
+      </a>
+      {backHref && (
+        <a href={backHref} class="flex items-center gap-8 text-sm no-underline opacity-70 transition-opacity hover:opacity-100">
+          <img src="/src/assets/icons/arrow-left.svg" alt="" width="16" height="16" />
+          <span>Retour</span>
+        </a>
+      )}
+      <nav aria-label="Navigation principale">
+        <slot name="nav" />
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-content p-24 pb-64">
+    <slot />
+  </main>
+</BaseLayout>

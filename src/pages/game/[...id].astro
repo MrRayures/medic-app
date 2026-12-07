@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/ui/Icon.astro';
+
+interface NavItem {
+  route: string;
+  icon: string;
+  label: string;
+}
+
+export function getStaticPaths(): { params: { id: undefined } }[] {
+  return [{ params: { id: undefined } }];
+}
+
+const nav: NavItem[] = [
+  { route: 'dashboard', icon: 'shield-plus', label: 'Soins' },
+  { route: 'stats', icon: 'chart-pie', label: 'Stats' },
+  { route: 'options', icon: 'settings', label: 'Options' },
+];
+---
+<BaseLayout title="Partie en cours">
+  <header class="sticky top-0 z-sticky border-b border-surface bg-bg">
+    <div class="flex items-center justify-between px-24 py-12">
+      <a href="/">
+        <img src="/src/assets/images/logo.svg" alt="Medic App" width="36" height="36" />
+      </a>
+      <nav class="flex gap-8" aria-label="Navigation partie">
+        {nav.map((item) => (
+          <button
+            type="button"
+            class="flex items-center gap-4 rounded-sm px-12 py-6 text-xs opacity-70 transition duration-150 hover:bg-surface hover:opacity-100"
+            data-route={item.route}
+          >
+            <Icon name={item.icon} size={20} />
+            <span>{item.label}</span>
+          </button>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto min-h-[calc(100dvh-12rem)] max-w-content p-24">
+    <game-router></game-router>
+  </main>
+
+  <footer class="flex justify-center border-t border-surface p-16">
+    <a href="/" class="c-btn c-btn--ghost c-btn--sm">Quitter la partie</a>
+  </footer>
+</BaseLayout>
+
+<script>
+  import '../../elements/game-router';
+
+  document.querySelectorAll<HTMLElement>('[data-route]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const route = btn.dataset.route;
+      if (route) window.location.hash = route;
+    });
+  });
+</script>
