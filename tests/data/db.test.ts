@@ -5,6 +5,8 @@ import {
     getSettings,
     saveSettings,
     getAllGames,
+    getCurrentGame,
+    setCurrentGameId,
     getGame,
     saveGame,
     deleteGame,
@@ -73,6 +75,32 @@ describe('db', () => {
             await deleteGame('test-1');
             const result = await getGame('test-1');
             expect(result).toBeUndefined();
+        });
+    });
+
+    describe('current game', () => {
+        const game: Game = {
+            id: 'current-1',
+            name: 'Current',
+            date: '2026-12-07T09:00:00.000Z',
+            location: '',
+            settings: { death: false, healTime: 30, medicLevel: 1, medicXp: 0, medicPerks: [] },
+            players: [],
+        };
+
+        it('should return undefined when no game is selected', async () => {
+            expect(await getCurrentGame()).toBeUndefined();
+        });
+
+        it('should return the selected game', async () => {
+            await saveGame(game);
+            await setCurrentGameId('current-1');
+            expect(await getCurrentGame()).toEqual(game);
+        });
+
+        it('should return undefined when the selected game was deleted', async () => {
+            await setCurrentGameId('missing');
+            expect(await getCurrentGame()).toBeUndefined();
         });
     });
 

@@ -1,0 +1,10 @@
+---
+import GameLayout from '../../layouts/GameLayout.astro';
+import StatsScreen from '../../components/game/StatsScreen.svelte';
+import { PageTitle } from '../../components/ui';
+---
+
+<GameLayout title="Statistiques" current="stats">
+    <PageTitle>Statistiques</PageTitle>
+    <StatsScreen client:load />
+</GameLayout>

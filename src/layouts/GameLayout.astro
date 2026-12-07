@@ -1,0 +1,53 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Icon from '../components/ui/Icon.svelte';
+
+type Section = 'dashboard' | 'stats' | 'options';
+
+interface Props {
+    title: string;
+    /** Highlights the matching item of the game navigation */
+    current?: Section;
+}
+
+const { title, current } = Astro.props;
+
+const nav: { section: Section; href: string; icon: string; label: string }[] = [
+    { section: 'dashboard', href: '/game/', icon: 'shield-plus', label: 'Soins' },
+    { section: 'stats', href: '/game/stats/', icon: 'chart-pie', label: 'Stats' },
+    { section: 'options', href: '/game/options/', icon: 'settings', label: 'Options' },
+];
+---
+
+<BaseLayout title={title}>
+    <Header>
+        <ul slot="nav" class="flex gap-8">
+            {nav.map((item) => (
+                <li>
+                    <a
+                        href={item.href}
+                        aria-current={item.section === current ? 'page' : undefined}
+                        class="flex min-h-48 items-center gap-4 rounded-sm px-12 py-6 text-xs no-underline opacity-70 transition duration-150 hover:bg-surface hover:opacity-100 aria-[current=page]:text-secondary aria-[current=page]:opacity-100"
+                    >
+                        <Icon name={item.icon} size={20} />
+                        <span>{item.label}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </Header>
+
+    <main class="mx-auto min-h-[calc(100dvh-12rem)] max-w-content p-24">
+        <slot />
+    </main>
+
+    <footer class="flex justify-center border-t border-surface p-16">
+        <a
+            href="/"
+            class="inline-flex min-h-48 items-center px-12 text-xs text-muted no-underline transition-colors hover:text-primary"
+        >
+            Quitter la partie
+        </a>
+    </footer>
+</BaseLayout>

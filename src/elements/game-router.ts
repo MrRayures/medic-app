@@ -4,23 +4,15 @@ import {
     getCurrentGameId,
     addPlayer,
     updatePlayer,
-    saveGame,
     getMergedInjuries,
     getMergedLocalisations,
 } from '../data/db';
 import type { Game } from '../data/schema';
-import './player-form';
 import './body-selector';
 import './treat-checklist';
 
-type Route =
-    | 'dashboard'
-    | 'options'
-    | 'stats'
-    | 'injury/localisation'
-    | 'injury/check'
-    | 'injury/treat'
-    | 'injury/result';
+// Dashboard, stats and options are pages of their own (/game/, /game/stats/, /game/options/)
+type Route = 'injury/localisation' | 'injury/check' | 'injury/treat' | 'injury/result';
 
 class GameRouter extends HTMLElement {
     private gameId = '';
@@ -52,7 +44,7 @@ class GameRouter extends HTMLElement {
     }
 
     private onHashChange(): void {
-        const hash = window.location.hash.slice(1) || 'dashboard';
+        const hash = window.location.hash.slice(1);
         const route = hash.split('?')[0] as Route;
         this.render(route);
     }
@@ -69,6 +61,10 @@ class GameRouter extends HTMLElement {
         window.location.hash = hash;
     }
 
+    private goToDashboard(): void {
+        window.location.href = '/game/';
+    }
+
     private async refreshGame(): Promise<void> {
         this.game = await getGame(this.gameId);
     }
@@ -77,15 +73,6 @@ class GameRouter extends HTMLElement {
         await this.refreshGame();
         if (!this.game) return;
         switch (route) {
-            case 'dashboard':
-                this.renderDashboard();
-                break;
-            case 'stats':
-                await this.renderStats();
-                break;
-            case 'options':
-                await this.renderOptions();
-                break;
             case 'injury/localisation':
                 this.renderLocalisation();
                 break;
@@ -99,164 +86,8 @@ class GameRouter extends HTMLElement {
                 await this.renderResult();
                 break;
             default:
-                this.renderDashboard();
+                this.goToDashboard();
         }
-    }
-
-    // === DASHBOARD ===
-    private renderDashboard(): void {
-        if (!this.game) return;
-        const treatedPlayers = this.game.players.filter((p) => p.treated);
-        const total = treatedPlayers.length;
-        const deadCount = treatedPlayers.filter((p) => p.dead).length;
-
-        let playerListHTML = '<p class="text-sm text-muted">Aucun patient pour le moment.</p>';
-        if (total > 0) {
-            playerListHTML = `<ul class="flex flex-col gap-8">
-        ${[...treatedPlayers]
-            .reverse()
-            .map((p) => {
-                const icon = p.dead ? 'dead' : 'win';
-                const status = p.dead ? 'Décédé' : 'Soigné';
-                const time = new Intl.DateTimeFormat('fr-FR', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                }).format(new Date(p.date));
-                return `<li class="flex items-center gap-12 rounded-md bg-surface px-16 py-12">
-            <img src="/src/assets/icons/${icon}.svg" alt="" width="24" height="24" />
-            <div>
-              <span class="mr-8 font-semibold">#${p.id}</span>
-              <span class="text-xs text-muted">${status} · ${time}</span>
-            </div>
-          </li>`;
-            })
-            .join('')}
-      </ul>`;
-        }
-
-        this.innerHTML = `
-      <div>
-        <div>
-          <h1 class="c-view-title">${this.game.name}</h1>
-          <p class="text-sm text-muted">${total - deadCount} soigné(s) · ${deadCount} décédé(s)</p>
-        </div>
-        <player-form game-id="${this.gameId}"></player-form>
-        <section class="mt-24">
-          <h2 class="c-section-title">Patients (${total})</h2>
-          ${playerListHTML}
-        </section>
-      </div>
-    `;
-
-        this.querySelector('player-form')?.addEventListener('patient-added', async () => {
-            await this.refreshGame();
-            this.navigate('injury/localisation');
-        });
-    }
-
-    // === STATS ===
-    private async renderStats(): Promise<void> {
-        if (!this.game) return;
-
-        const players = this.game.players.filter((p) => p.treated);
-        const total = players.length;
-        const deadCount = players.filter((p) => p.dead).length;
-        const protectedCount = players.filter((p) => p.protection).length;
-        const protectedPct = total > 0 ? Math.round((protectedCount / total) * 100) : 0;
-
-        let mostInjury = 'Aucune';
-        let mostLoc = 'Aucune';
-
-        if (total > 0) {
-            const injuries = await getMergedInjuries();
-            const localisations = await getMergedLocalisations();
-
-            const ic: Record<string, number> = {};
-            const lc: Record<string, number> = {};
-            for (const p of players) {
-                ic[p.injury] = (ic[p.injury] ?? 0) + 1;
-                lc[p.localisation] = (lc[p.localisation] ?? 0) + 1;
-            }
-
-            const topI = Object.entries(ic).sort((a, b) => b[1] - a[1])[0];
-            const topL = Object.entries(lc).sort((a, b) => b[1] - a[1])[0];
-            const ti = injuries.find((i) => i.id === topI?.[0]);
-            const tl = localisations.find((l) => l.id === topL?.[0]);
-            if (ti) mostInjury = `${ti.name} (${topI[1]})`;
-            if (tl) mostLoc = `${tl.name} (${topL[1]})`;
-        }
-
-        const stats: [string, string | number][] = [
-            ['Total patients', total],
-            ['Soigné(s)', total - deadCount],
-            ['Décédé(s)', deadCount],
-            ['Zone la plus touchée', mostLoc],
-            ['Blessure la plus courante', mostInjury],
-            ['Avec protection balistique', `${protectedPct}%`],
-        ];
-
-        this.innerHTML = `
-      <h2 class="c-view-title">Statistiques</h2>
-      <ul class="flex flex-col gap-12">
-        ${stats
-            .map(
-                ([label, value]) =>
-                    `<li class="flex justify-between rounded-md bg-surface px-16 py-10 text-sm">${label} <strong>${value}</strong></li>`,
-            )
-            .join('')}
-      </ul>
-    `;
-    }
-
-    // === OPTIONS ===
-    private async renderOptions(): Promise<void> {
-        if (!this.game) return;
-
-        this.innerHTML = `
-      <h2 class="c-view-title">Options de la partie</h2>
-      <form id="game-options-form" class="flex flex-col gap-20">
-        <div class="c-field">
-          <label class="c-label" for="opt_name">Nom</label>
-          <input class="c-input" type="text" id="opt_name" value="${this.game.name}" />
-        </div>
-        <div class="c-field">
-          <label class="c-label" for="opt_location">Lieu</label>
-          <input class="c-input" type="text" id="opt_location" value="${this.game.location}" />
-        </div>
-        <div class="c-field">
-          <label class="c-label" for="opt_heal_time">Temps de soin (s)</label>
-          <input class="c-input" type="number" id="opt_heal_time" value="${this.game.settings.healTime}" min="5" step="1" />
-        </div>
-        <div class="c-field c-field--checkbox">
-          <input class="h-20 w-20 accent-secondary" type="checkbox" id="opt_death" ${this.game.settings.death ? 'checked' : ''} />
-          <label class="c-label" for="opt_death">Mort active</label>
-        </div>
-        <div class="c-actions">
-          <button type="submit" class="c-btn c-btn--primary">Sauvegarder</button>
-          <button type="button" class="c-btn c-btn--secondary" id="cancel-options">Annuler</button>
-        </div>
-      </form>
-    `;
-
-        this.querySelector('#game-options-form')?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!this.game) return;
-            this.game.name = (this.querySelector('#opt_name') as HTMLInputElement).value.trim();
-            this.game.location = (
-                this.querySelector('#opt_location') as HTMLInputElement
-            ).value.trim();
-            this.game.settings.healTime =
-                Number((this.querySelector('#opt_heal_time') as HTMLInputElement).value) || 30;
-            this.game.settings.death = (
-                this.querySelector('#opt_death') as HTMLInputElement
-            ).checked;
-            await saveGame(this.game);
-            this.navigate('dashboard');
-        });
-
-        this.querySelector('#cancel-options')?.addEventListener('click', () => {
-            this.navigate('dashboard');
-        });
     }
 
     // === LOCALISATION ===
@@ -373,7 +204,7 @@ class GameRouter extends HTMLElement {
         const injury = injuries.find((i) => i.id === injuryId);
 
         if (!injury) {
-            this.navigate('dashboard');
+            this.goToDashboard();
             return;
         }
 
@@ -449,7 +280,7 @@ class GameRouter extends HTMLElement {
         });
 
         this.querySelector('#back-dashboard')?.addEventListener('click', () => {
-            this.navigate('dashboard');
+            this.goToDashboard();
         });
     }
 }
