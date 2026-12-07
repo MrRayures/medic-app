@@ -319,7 +319,7 @@ class GameRouter extends HTMLElement {
         const timer = setInterval(async () => {
             current++;
             const pct = (current / totalSteps) * 100;
-            progress.style.transform = `scaleX(${pct / 100})`;
+            progress.style.scale = `${pct / 100} 1`;
             percentEl.textContent = `${Math.floor(pct)}%`;
 
             if ([20, 50, 80].some((t) => pct >= t && pct < t + 1)) {

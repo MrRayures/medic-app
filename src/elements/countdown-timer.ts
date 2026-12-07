@@ -36,7 +36,7 @@ class CountdownTimer extends HTMLElement {
         this.intervalId = window.setInterval(() => {
             current++;
             const pct = (current / totalSteps) * 100;
-            bar.style.transform = `scaleX(${pct / 100})`;
+            bar.style.scale = `${pct / 100} 1`;
             percent.textContent = `${Math.floor(pct)}%`;
 
             if (current >= totalSteps) {
