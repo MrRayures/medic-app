@@ -7,7 +7,7 @@ Analyze files and report violations. Score on 100 points.
 ### Styles / Tailwind (25 pts)
 
 - Utilities in markup, `@apply` only for `c-` patterns used 3+ times
-- Tokens from `tailwind.config.mjs`, no arbitrary `[...]` value when a token exists
+- Tokens from the `@theme` block of `global.css`, no arbitrary `[...]` value when a token exists
 - No single-use component class, no `!important`
 - Flat `c-` naming, no styling through `js-` hooks
 

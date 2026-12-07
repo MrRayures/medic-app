@@ -4,7 +4,7 @@ Applies to `src/styles/*.css` and the rare `<style>` blocks. Tailwind rules come
 
 ## Custom properties
 
-- Values come from `tailwind.config.mjs` via `theme()` — never a hand-written hex or size
+- Values come from the `@theme` variables (`var(--color-…)`, `calc(var(--spacing) * n)`) — never a hand-written hex or size
 - Semantic names: `--color-muted`, `--z-modal`
 
 ## Selectors
